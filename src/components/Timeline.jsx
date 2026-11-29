@@ -1,8 +1,6 @@
 import { ExternalLink } from './Links'
 
-// Loads every logo in the folder; data refers to them by file name.
-const LOGOS = import.meta.glob('../assets/institutions/*.png', { eager: true, import: 'default' })
-const logoSrc = (key) => LOGOS[`../assets/institutions/${key}.png`]
+const logoSrc = (key) => `/assets/institutions/${key}.png`
 const LOGO_DIMENSIONS = {
   bup: [4939, 5570],
   bnmpc: [500, 500],

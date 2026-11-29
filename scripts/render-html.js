@@ -5,9 +5,9 @@ const FONTS_URL =
 const GTM_ID = 'GTM-KVGMK4NR'
 const PERSON_ID = `${SITE.url}/#person`
 const WEBSITE_ID = `${SITE.url}/#website`
-const OG_IMAGE = `${SITE.url}/og-image.jpg`
 
 const absolute = (path) => SITE.url + path
+const OG_IMAGE = absolute('/og-image.jpg')
 const escape = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 const toJson = (data) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c')
 
@@ -22,6 +22,7 @@ const PERSON = {
   jobTitle: SITE.role,
   description: SITE.summary,
   url: absolute('/'),
+  image: absolute('/assets/profile.jpg'),
   email: `mailto:${SITE.email}`,
   address: { '@type': 'PostalAddress', addressCountry: SITE.location },
   alumniOf: education.map(({ name, website, schemaType }) => ({

@@ -125,7 +125,7 @@ export const social = [
   { label: 'Snapchat', url: 'https://www.snapchat.com/add/iamamitjoy' },
 ]
 
-// `logo` = file name in src/assets/institutions/ (without .png)
+// `logo` = file name in public/assets/institutions/ (without .png)
 export const education = [
   {
     degree: 'M.Sc. in Information Systems Security',

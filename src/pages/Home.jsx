@@ -1,4 +1,3 @@
-import profilePhoto from '../assets/profile.jpg'
 import { SocialLinks } from '../components/Links'
 import { MAILTO, SITE } from '../data/site'
 
@@ -23,7 +22,7 @@ export default function Home() {
         <div className="orbit orbit-two" />
         <img
           className="avatar"
-          src={profilePhoto}
+          src="/assets/profile.jpg"
           alt={SITE.name}
           width="894"
           height="894"
