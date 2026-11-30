@@ -122,7 +122,7 @@ export const social = [
   { label: 'Instagram', url: 'https://www.instagram.com/iamamitjoy/' },
   { label: 'Reddit', url: 'https://www.reddit.com/user/itsamitjoy/' },
   { label: 'Pinterest', url: 'https://www.pinterest.com/iamamitjoy' },
-  { label: 'Snapchat', url: 'https://www.snapchat.com/add/iamamitjoy' },
+  { label: 'Snapchat', url: 'https://www.snapchat.com/@iamamitjoy' },
 ]
 
 // `logo` = file name in public/assets/institutions/ (without .png)
