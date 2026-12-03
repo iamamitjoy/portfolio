@@ -1,0 +1,9 @@
+# Amit Paul Joy
+> Information systems security professional from Bangladesh. M.Sc. in Information Systems Security (BUP, 2025). Senior Executive – Web Development & SEO at Ddesk IT Limited, Aug 2018 – Apr 2026.
+
+## Pages
+- [About](https://amitjoy.vercel.app/about)
+- [Education](https://amitjoy.vercel.app/education)
+- [Work](https://amitjoy.vercel.app/experience)
+- [Skills](https://amitjoy.vercel.app/skills)
+- [Contact](https://amitjoy.vercel.app/contact)
