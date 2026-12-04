@@ -1,4 +1,5 @@
 import { PAGES, SITE, education, skills, social, work } from '../src/data/site.js'
+import { execSync } from 'node:child_process'
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@600;700;800&display=swap'
@@ -28,8 +29,18 @@ const PERSON = {
   alumniOf: education.map(({ name, website, schemaType }) => ({
     '@type': schemaType,
     name,
-    sameAs: website,
+    url: website,
   })),
+  hasCredential: education
+    .filter((e) => e.schemaType === 'CollegeOrUniversity')
+    .map(({ degree, name, website, period }) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: degree,
+      credentialCategory: 'degree',
+      dateCreated: period,
+      recognizedBy: { '@type': 'CollegeOrUniversity', name, url: website },
+    })),
+
   ...(currentJob && {
     worksFor: { '@type': 'Organization', name: currentJob.name, sameAs: currentJob.website },
   }),
@@ -50,13 +61,33 @@ const WEBSITE = {
   publisher: { '@id': PERSON_ID },
 }
 
+function gitDate(files) {
+  try {
+    return (
+      execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim() || null
+    )
+  } catch {
+    return null
+  }
+}
+
+function lastUpdated(page) {
+  const component = `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
+  return gitDate([component, 'src/data/site.js']) || page.updated || null
+}
+
+
 function structuredData(page) {
   const url = absolute(page.path)
+  const isProfile = page.id === 'home' || page.id === 'about'
   const graph = [
     WEBSITE,
     PERSON,
     {
-      '@type': page.id === 'about' ? 'ProfilePage' : 'WebPage',
+      '@type': isProfile ? 'ProfilePage' : 'WebPage',
       '@id': `${url}#webpage`,
       url,
       name: page.title,
@@ -64,7 +95,8 @@ function structuredData(page) {
       inLanguage: 'en',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
-      ...(page.id === 'about' && { mainEntity: { '@id': PERSON_ID } }),
+      ...(lastUpdated(page) && { dateModified: lastUpdated(page) }),
+      ...(isProfile && { mainEntity: { '@id': PERSON_ID } }),
     },
   ]
 
@@ -98,13 +130,13 @@ export function renderPage(page) {
 <!-- Generated from src/data/site.js by vite.config.js. Edit that file, not this one. -->
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${SITE.themeColor}" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48"/>
@@ -121,7 +153,12 @@ export function renderPage(page) {
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${name} – ${escape(SITE.role)}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
+
     <meta name="twitter:site" content="${SITE.twitter}" />
     <meta name="twitter:creator" content="${SITE.twitter}" />
 
@@ -139,6 +176,7 @@ ${structuredData(page)}
     </script>
   </head>
   <body data-page="${page.id}">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
@@ -147,13 +185,17 @@ ${structuredData(page)}
 }
 
 export function renderSitemap() {
-  const lastmod = new Date().toISOString().replace('Z', '+00:00')
-  const urls = PAGES.map((page) => `  <url>
-    <loc>${SITE.url}${page.path}</loc>
-    <lastmod>${lastmod}</lastmod>
-  </url>`).join('\n')
+  const urls = PAGES.map((page) => {
+    const updated = lastUpdated(page)
+    return `  <url>
+    <loc>${SITE.url}${page.path}</loc>${updated ? `
+    <lastmod>${updated}</lastmod>` : ''}
+  </url>`
+  }).join('\n')
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>`
 }
+

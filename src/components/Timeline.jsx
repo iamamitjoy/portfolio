@@ -2,7 +2,7 @@ import { ExternalLink } from './Links'
 
 const logoSrc = (key) => `/assets/institutions/${key}.png`
 const LOGO_DIMENSIONS = {
-  bup: [4939, 5570],
+  bup: [176, 198],
   bnmpc: [500, 500],
   ddesk: [900, 900],
   ideal: [400, 400],

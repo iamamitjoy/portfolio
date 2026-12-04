@@ -2043,6 +2043,7 @@ footer {
   .institution-logo-link {
     transition: none;
   }
+}
 
 /* =========================================
    FOOTER SOCIAL LINKS
@@ -2055,4 +2056,241 @@ footer {
 }
 
 
+/* =========================================
+ABOUT - INLINE LINKS
+========================================= */
+.about-lead + .about-lead {
+  margin-top: 24px;
+}
+
+.about-lead a {
+  color: var(--accent);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(
+      color-mix(in srgb, var(--accent) 28%, transparent),
+      color-mix(in srgb, var(--accent) 28%, transparent)
+    );
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 0.07em, 100% 0.07em;
+  padding-bottom: 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 220ms ease;
+}
+
+.about-lead a::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 0.08em;
+  font-size: 0.6em;
+  vertical-align: 0.35em;
+  opacity: 0.7;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.about-lead a:hover {
+  background-size: 100% 0.07em, 100% 0.07em;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.about-lead a:hover::after {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+.about-lead a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-lead a,
+  .about-lead a::after {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+SKILLS - MODERN LOGO TILES
+========================================= */
+.skills-section .skill-card {
+  min-height: 0;
+}
+
+.skills-section .capability-content {
+  margin-top: 28px;
+}
+
+.skills-section .capability-content h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.skill-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+
+
+
+.skill-tile {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  text-align: center;
+  overflow: hidden;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 280ms ease;
+}
+
+/* Spotlight that follows the mouse */
+.skill-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    160px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 20%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.skill-tile:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-4px);
+}
+
+.skill-tile:hover::before {
+  opacity: 1;
+}
+
+/* App-icon style logo container */
+.skill-logo {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  place-items: center;
+  padding: 11px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skill-logo.is-photo {
+  padding: 0;
+}
+
+.skill-logo.is-photo img {
+  object-fit: cover;
+}
+
+.skill-logo-fallback {
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.skill-tile:hover .skill-logo {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.skill-tile-name {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.skill-tile-use {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+/* Tiles appear one after another when the card scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+  .skill-card.visible .skill-tile {
+    animation: skill-tile-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(120ms + var(--i) * 60ms);
+  }
+}
+
+@keyframes skill-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .skill-logo {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tile,
+  .skill-tile::before,
+  .skill-logo {
+    transition: none;
+  }
 }

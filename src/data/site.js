@@ -14,8 +14,11 @@ export const SITE = {
   themeColor: '#6552f3',
   summary:
     'Information Systems Security Professional and Web/SEO Specialist from Bangladesh with an M.Sc. in Information Systems Security from BUP.',
-  about:
-    'I have an academic background in information systems security and electronics and communication engineering. I am interested in technology, IT operations, academic learning, and professional problem solving.',
+    about:
+    "Hi, I'm Amit Paul Joy, an information systems security professional from Bangladesh. I hold an M.Sc. in Information Systems Security from Bangladesh University of Professionals (BUP), and from 2018 to 2026 I worked as Senior Executive – Web Development & SEO at Ddesk IT Limited.",
+    aboutLong:
+    "Hi, I'm Amit Paul Joy, an information systems security professional based in Bangladesh. My journey started with a B.Sc. in Electronics and Communication Engineering from ISTT in 2020, and I went on to complete my M.Sc. in Information Systems Security at Bangladesh University of Professionals (BUP) in 2025. Alongside my studies, I spent more than seven years at Ddesk IT Limited, from August 2018 to April 2026, as Senior Executive – Web Development & SEO, building websites and helping them get found on search engines.",
+
 }
 
 export const MAILTO = `mailto:${SITE.email}`
@@ -61,7 +64,7 @@ const PAGE_LIST = [
     heading: 'Work',
     title: 'Work Experience - Web Development & SEO | Amit Paul Joy',
     description:
-      'Work experience of Amit Paul Joy as a Senior Executive in web development and SEO at Ddesk IT Limited from 2018 to 2026.',
+      'Work experience of Amit Paul Joy: Senior Executive – Web Development & SEO at Ddesk IT Limited from August 2018 to April 2026 (over 7 years).',
   },
   {
     id: 'skills',
@@ -70,9 +73,10 @@ const PAGE_LIST = [
     heading: 'Skills',
     intro:
       'A combination of web development, information security, productivity, and digital media skills.',
-    title: 'Skills - Cybersecurity, Web Development & SEO | Amit Paul Joy',
+    title: 'Skills - Pentest Tools, Web Development & SEO | Amit Paul Joy',
     description:
-      'Skills of Amit Paul Joy in HTML, CSS, JavaScript, WordPress, Python, C++, SEO, cryptography, steganography and cybersecurity.',
+      'Skills of Amit Paul Joy: Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, cryptography, Python, web development with HTML, CSS, WordPress, and SEO.',
+
   },
   {
     id: 'hobbies',
@@ -89,11 +93,11 @@ const PAGE_LIST = [
     id: 'contact',
     label: 'Contact',
     eyebrow: 'Get in touch',
-    heading: 'Have a project or opportunity?',
-    intro: 'I am always happy to learn, collaborate, and discuss new ideas.',
-    title: 'Contact Amit Paul Joy',
+    heading: 'Contact Amit Paul Joy',
+    intro: 'Have a project or opportunity? I am always happy to learn, collaborate, and discuss new ideas.',
+    title: 'Contact Amit Paul Joy - Security, Web & SEO Projects',
     description:
-      'Get in touch with Amit Paul Joy by email or social media about projects, collaboration and professional opportunities.',
+      'Contact Amit Paul Joy by email or social media about information security, web development and SEO projects, collaboration and professional opportunities.',
   },
 ]
 
@@ -178,24 +182,16 @@ export const work = [
   },
 ]
 
+// `image` = file name in public/assets/skills/ (any format: .svg, .png, .webp, .jpg)
+// `photo: true` = the image fills the whole tile (photos, Adobe app icons)
+// `mono: true` = single-colour SVG icon, painted in the site accent colour
 export const skills = [
   {
-    category: 'Web Development',
-    description: 'Building structured, responsive, and interactive web experiences.',
+    category: 'Operating Systems',
+    description: 'Everyday and security-focused operating systems I work with.',
     skills: [
-      { name: 'HTML', icon: 'html' },
-      { name: 'CSS', icon: 'css' },
-      { name: 'JavaScript', icon: 'javascript' },
-      { name: 'WordPress', icon: 'wordpress' },
-    ],
-  },
-  {
-    category: 'Programming & SEO',
-    description: 'Writing programs and improving website visibility in search engines.',
-    skills: [
-      { name: 'Python', icon: 'python' },
-      { name: 'C++', icon: 'cplusplus' },
-      { name: 'Search Engine Optimization', icon: 'seo' },
+      { name: 'Windows', use: 'Desktop OS', image: 'windows.png' },
+      { name: 'Kali Linux', use: 'Pentest distro', image: 'kalilinux.svg' },
     ],
   },
   {
@@ -203,21 +199,61 @@ export const skills = [
     description:
       'Exploring methods for protecting information, systems, and digital communication.',
     skills: [
-      { name: 'Cryptography', icon: 'cryptography' },
-      { name: 'Steganography', icon: 'steganography' },
-      { name: 'Cybersecurity', icon: 'cybersecurity' },
+      { name: 'Cybersecurity', use: 'System defence', image: 'cybersecurity.webp', photo: true },
+      { name: 'Cryptography', use: 'Data protection', image: 'cryptography.webp', photo: true },
+      { name: 'Steganography', use: 'Hidden data', image: 'steganography.webp', photo: true },
     ],
   },
   {
     category: 'Creative & Productivity',
     description: 'Creating documents, visual assets, and polished video content.',
     skills: [
-      { name: 'Microsoft Office', icon: 'office' },
-      { name: 'Adobe Photoshop', icon: 'photoshop' },
-      { name: 'Adobe Premiere Pro', icon: 'premiere' },
+      { name: 'Microsoft Office', use: 'Documents', image: 'office.png' },
+      { name: 'Adobe Photoshop', use: 'Image editing', image: 'photoshop.png' },
+      { name: 'Adobe Premiere Pro', use: 'Video editing', image: 'premiere.png' },
+    ],
+  },
+  {
+    category: 'Programming & SEO',
+    description: 'Writing programs and improving website visibility in search engines.',
+    skills: [
+      { name: 'Python', use: 'Scripting & automation', image: 'python.svg' },
+      { name: 'C++', use: 'Programming', image: 'cplusplus.svg' },
+      { name: 'Search Engine Optimization', use: 'Search visibility', image: 'seo.webp' },
+    ],
+  },
+  {
+    category: 'Web Development',
+    description:
+      'Building structured, responsive, and interactive web experiences, with the editors I use every day.',
+    skills: [
+      { name: 'HTML', use: 'Page structure', image: 'html.svg' },
+      { name: 'CSS', use: 'Styling & layout', image: 'css.svg' },
+      { name: 'JavaScript', use: 'Interactivity', image: 'javascript.svg' },
+      { name: 'WordPress', use: 'CMS', image: 'wordpress.svg' },
+      { name: 'Visual Studio Code', use: 'Code editor', image: 'vscode.png' },
+      { name: 'Adobe Dreamweaver', use: 'Web design editor', image: 'dreamweaver.png' },
+    ],
+  },
+  {
+    category: 'Security Testing Tools',
+    description:
+      'Tools for network scanning, exploitation, web application testing, traffic analysis and password auditing.',
+    skills: [
+      { name: 'Nmap', use: 'Network scanning', image: 'nmap.png' },
+      { name: 'Metasploit', use: 'Exploitation framework', image: 'metasploit.svg' },
+      { name: 'Burp Suite', use: 'Web app testing', image: 'burpsuite.svg' },
+      { name: 'Wireshark', use: 'Packet analysis', image: 'wireshark.svg' },
+      { name: 'sqlmap', use: 'SQL injection testing', image: 'sqlmap.png' },
+      { name: 'John the Ripper', use: 'Password auditing', image: 'john.webp', photo: true },
+      { name: 'Hashcat', use: 'Password recovery', image: 'hashcat.svg' },
     ],
   },
 ]
+
+
+
+
 
 export const hobbies = [
   {
