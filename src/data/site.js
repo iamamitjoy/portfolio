@@ -11,7 +11,7 @@ export const SITE = {
   location: 'Bangladesh',
   email: 'iamamitjoy@gmail.com',
   twitter: '@IamAmitJoy',
-  themeColor: '#6552f3',
+  themeColor: '#0b0a14',
   summary:
     'Information Systems Security Professional and Web/SEO Specialist from Bangladesh with an M.Sc. in Information Systems Security from BUP.',
     about:
@@ -301,4 +301,3 @@ export const hobbies = [
     icon: 'chess',
   },
 ]
-

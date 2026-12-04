@@ -4,14 +4,6 @@ import { NAV_ITEMS, SITE } from '../data/site'
 
 export default function Layout({ pageId, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [darkMode, setDarkMode] = useState(true)
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setDarkMode(document.documentElement.dataset.theme !== 'light')
-    })
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
 
   // Fade-in on scroll for every .reveal element on this page.
   useEffect(() => {
@@ -62,26 +54,6 @@ export default function Layout({ pageId, children }) {
           ))}
         </nav>
 
-        <button
-          className="theme-button"
-          type="button"
-          aria-label="Change color theme"
-          onClick={() => {
-            setDarkMode((value) => {
-              const next = !value
-              const theme = next ? 'dark' : 'light'
-              document.documentElement.dataset.theme = theme
-              try {
-                localStorage.setItem('theme', theme)
-              } catch {
-                /* storage unavailable (private mode) */
-              }
-              return next
-            })
-          }}
-        >
-          {darkMode ? '☀' : '☾'}
-        </button>
       </header>
 
       <main className="page-content">{children}</main>
@@ -89,7 +61,7 @@ export default function Layout({ pageId, children }) {
       <footer className="site-footer">
         <a href="/">Home</a>
         <p suppressHydrationWarning>
-          © {new Date().getFullYear()} {"Amit Joy"}
+          © {new Date().getFullYear()} {SITE.shortName}. All rights reserved.
         </p>
         <SocialLinks className="social-row footer-social" />
       </footer>

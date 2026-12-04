@@ -180,10 +180,6 @@ export function renderPage(page) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="${escape(FONTS_URL)}" />
 
-    <script>
-      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark' }
-      catch { document.documentElement.dataset.theme = 'dark' }
-    </script>
     <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
     <script type="application/ld+json">
 ${structuredData(page)}
@@ -212,4 +208,3 @@ export function renderSitemap() {
 ${urls}
 </urlset>`
 }
-
