@@ -64,7 +64,7 @@ const WEBSITE = {
 function gitDate(files) {
   try {
     return (
-      execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, {
+      execSync(`git log -1 --format=%cI -- ${files.join(' ')}`, {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'ignore'],
       }).trim() || null
@@ -74,12 +74,26 @@ function gitDate(files) {
   }
 }
 
-function lastUpdated(page) {
-  const component = `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
-  return gitDate([component, 'src/data/site.js']) || page.updated || null
+function toISODateTime(value) {
+  if (!value) return null
+  const d = new Date(value)
+  return Number.isNaN(d.getTime()) ? null : d.toISOString()
 }
 
+const BUILD_TIME = new Date().toISOString()
 
+function lastUpdated(page) {
+  const component = `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
+  const value =
+    toISODateTime(gitDate([component, 'src/data/site.js'])) ||
+    toISODateTime(page.updated)
+
+  if (!value) {
+    console.warn(`[schema] No git date or page.updated for "${page.id}", using build time`)
+    return BUILD_TIME
+  }
+  return value
+}
 function structuredData(page) {
   const url = absolute(page.path)
   const isProfile = page.id === 'home' || page.id === 'about'
