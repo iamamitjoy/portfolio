@@ -255,49 +255,79 @@ export const skills = [
 
 
 
+// `image` & `flag` = file names in public/assets/hobbies/ (optional — falls back to `icon` or initials)
+// `photo: true` = the image fills the whole tile edge-to-edge
 export const hobbies = [
   {
-    title: 'Travelling',
-    type: 'Exploration',
+    category: 'Travelling',
+    unit: 'place',
+    wide: true,
     description:
       'I enjoy exploring new places, from hills and tea gardens to beaches and islands, and experiencing different cultures and landscapes.',
-    icon: 'travel',
-    places: [
+    sections: [
       {
-        region: 'Bangladesh',
-        cities: ['Chattagram', "Cox's Bazar", 'Cumilla', 'Mymensingh', 'Sylhet', 'Rangamati', 'Khagrachhari', 'Bandarban', 'Jaflong', 'Sreemangal'],
+        title: 'Bangladesh',
+        code: 'BD',
+        flag: 'bangladesh-flag.png',
+        unit: 'spot',
+        columns: 3,
+        items: [
+          { name: 'Chattagram', use: 'Port & Hills', image: 'chattagram.webp', photo: true },
+          { name: "Cox's Bazar", use: 'Sea Beach', image: 'coxs-bazar.webp', photo: true },
+          { name: 'Cumilla', use: 'Heritage', image: 'cumilla.webp', photo: true },
+          { name: 'Mymensingh', use: 'Riverside', image: 'mymensingh.webp', photo: true },
+          { name: 'Sylhet', use: 'Tea & Hills', image: 'sylhet.webp', photo: true },
+          { name: 'Rangamati', use: 'Kaptai Lake', image: 'rangamati.webp', photo: true },
+          { name: 'Khagrachhari', use: 'Hill Tracts', image: 'khagrachhari.webp', photo: true },
+          { name: 'Bandarban', use: 'Cloud Peaks', image: 'bandarban.webp', photo: true },
+          { name: 'Jaflong', use: 'Stone River', image: 'jaflong.webp', photo: true },
+          { name: 'Sreemangal', use: 'Tea Capital', image: 'sreemangal.webp', photo: true },
+        ],
       },
       {
-        region: 'Overseas',
-        cities: ['Maldives'],
+        title: 'Maldives',
+        code: 'MV',
+        flag: 'maldives-flag.png',
+        unit: 'island',
+        columns: 2,
+        items: [
+          { name: 'Maafushi', use: 'Kaafu Atoll', image: 'maafushi.webp', photo: true },
+          { name: 'Guraidhoo', use: 'Kaafu Atoll', image: 'guraidhoo.webp', photo: true },
+        ],
       },
     ],
   },
   {
-    title: 'Playing Video Games',
-    type: 'Gaming',
-    description: 'I enjoy competitive, sports, strategy, and open-world video games.',
-    icon: 'gaming',
-    games: [
-      'EA SPORTS FC 27',
-      'EA SPORTS FC Online',
-      'eFootball',
-      'League of Legends',
-      'Grand Theft Auto V',
-    ],
-  },
-  {
-    title: 'Playing Cricket',
-    type: 'Outdoor Activity',
-    description:
-      'I enjoy playing cricket as a recreational activity. It helps me stay active while developing teamwork, concentration, and strategic thinking.',
-    icon: 'cricket',
-  },
-  {
-    title: 'Playing Chess',
-    type: 'Mind Sport',
+    category: 'Playing Chess',
+    unit: 'platform',
     description:
       'I enjoy chess as a mind sport. It builds patience and focus, and trains me to think several moves ahead before making a decision.',
-    icon: 'chess',
+    items: [
+      { name: 'Chess.com', use: 'Online Chess', image: 'chesscom.png' },
+      { name: 'Lichess', use: 'Open-Source Chess', image: 'lichess.svg' },
+    ],
+  },
+  {
+    category: 'Playing Sports',
+    unit: 'sport',
+    description:
+      'I enjoy playing outdoor sports as a recreational activity. They keep me active while building teamwork, focus, and quick decision-making.',
+    items: [
+      { name: 'Cricket', use: 'Team Sport', icon: 'cricket', image: 'cricket.svg' },
+      { name: 'Football', use: 'Team Sport', image: 'football.svg' },
+    ],
+  },
+  {
+    category: 'Playing Video Games',
+    unit: 'game',
+    wide: true,
+    description: 'I enjoy competitive, sports, strategy, and open-world video games.',
+    items: [
+      { name: 'EA SPORTS FC 27', use: 'Sports', image: 'fc27.png', photo: true },
+      { name: 'EA SPORTS FC Online', use: 'Sports', image: 'fc-online.png', photo: true },
+      { name: 'eFootball', use: 'Sports', image: 'efootball.png', photo: true },
+      { name: 'League of Legends', use: 'MOBA', image: 'lol.png', photo: true },
+      { name: 'Grand Theft Auto V', use: 'Open World', image: 'gtav.png', photo: true },
+    ],
   },
 ]

@@ -2216,6 +2216,13 @@ SKILLS - MODERN LOGO TILES
   object-fit: contain;
 }
 
+.skill-logo svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  fill: currentColor;
+}
 .skill-logo.is-photo {
   padding: 0;
 }
@@ -2486,5 +2493,229 @@ SKILLS - MODERN LOGO TILES
 @media (max-width: 900px) {
   .nav a:hover {
     background: rgba(167, 139, 250, 0.12);
+  }
+}
+
+/* =========================================
+   HOBBIES SUBSECTIONS & WIDE TILE GRID
+   ========================================= */
+
+.capability-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.capability-card.is-wide .skill-tiles {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.hobby-subsections {
+  display: grid;
+  gap: 26px;
+  padding-top: 26px;
+}
+
+.hobby-subsection .skill-tiles {
+  padding-top: 14px;
+}
+
+.hobby-subhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hobby-subdot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hobby-subhead h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hobby-subline {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.hobby-subcount {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent) 12%);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skill-logo svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  fill: currentColor;
+}
+
+@media (max-width: 900px) {
+  .capability-card.is-wide .skill-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .capability-card.is-wide .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   HOBBIES - SIDE-BY-SIDE TRAVEL REGIONS
+   ========================================= */
+
+.capability-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.capability-card.is-wide > .skill-tiles {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.travel-regions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+  padding-top: 24px;
+}
+
+.travel-region-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface));
+}
+
+.travel-region-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.travel-region-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.travel-flag {
+  display: inline-flex;
+  height: 22px;
+  min-width: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.travel-flag img {
+  display: block;
+  width: auto;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.travel-flag-fallback {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.travel-region-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.travel-region-count {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.travel-region-panel .skill-tiles {
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  padding-top: 14px;
+  gap: 10px;
+}
+
+.skill-logo svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  fill: currentColor;
+}
+
+@media (max-width: 900px) {
+  .capability-card.is-wide > .skill-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .travel-regions {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  }
+
+  .travel-region-panel .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .travel-regions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capability-card.is-wide > .skill-tiles,
+  .travel-region-panel .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
