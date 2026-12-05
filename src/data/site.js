@@ -303,8 +303,18 @@ export const hobbies = [
     description:
       'I enjoy chess as a mind sport. It builds patience and focus, and trains me to think several moves ahead before making a decision.',
     items: [
-      { name: 'Chess.com', use: 'Online Chess', image: 'chesscom.png' },
-      { name: 'Lichess', use: 'Open-Source Chess', image: 'lichess.svg' },
+      {
+        name: 'Chess.com',
+        use: 'Online Chess',
+        image: 'chesscom.png',
+        url: 'https://www.chess.com/member/iamamitjoy',
+      },
+      {
+        name: 'Lichess',
+        use: 'Open-Source Chess',
+        image: 'lichess.svg',
+        url: 'https://lichess.org/@/iamamitjoy',
+      },
     ],
   },
   {

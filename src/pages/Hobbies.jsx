@@ -86,18 +86,43 @@ function TileGrid({ items, startIndex = 0, columns }) {
       className="skill-tiles"
       style={columns ? { '--cols': columns } : undefined}
     >
-      {items.map((item, i) => (
-        <li
-          key={item.name}
-          className="skill-tile"
-          style={{ '--i': startIndex + i }}
-          onPointerMove={handlePointerMove}
-        >
-          <HobbyLogo item={item} />
-          <span className="skill-tile-name">{item.name}</span>
-          {item.use && <span className="skill-tile-use">{item.use}</span>}
-        </li>
-      ))}
+      {items.map((item, i) => {
+        const content = (
+          <>
+            {item.url && (
+              <span className="skill-tile-ext" aria-hidden="true">
+                ↗
+              </span>
+            )}
+            <HobbyLogo item={item} />
+            <span className="skill-tile-name">{item.name}</span>
+            {item.use && <span className="skill-tile-use">{item.use}</span>}
+          </>
+        )
+
+        return (
+          <li
+            key={item.name}
+            className={`skill-tile${item.url ? ' is-link' : ''}`}
+            style={{ '--i': startIndex + i }}
+            onPointerMove={handlePointerMove}
+          >
+            {item.url ? (
+              <a
+                className="skill-tile-link"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.name} profile (opens in new tab)`}
+              >
+                {content}
+              </a>
+            ) : (
+              content
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }
