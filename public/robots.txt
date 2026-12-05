@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/institutions/
+Disallow: /assets/skills/
 
 Sitemap: https://amitjoy.vercel.app/sitemap.xml
