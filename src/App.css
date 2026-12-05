@@ -491,6 +491,17 @@ footer a:hover {
   color: var(--muted);
 }
 
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .info-card {
+    order: -1;
+  }
+}
+
 /* =========================================
    EDUCATION AND WORK TIMELINE
    ========================================= */
