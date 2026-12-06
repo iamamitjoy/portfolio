@@ -1,9 +1,9 @@
 :root {
   --bg: #0b0a14;
   --bg-deep: #07060d;
-  --surface: rgba(255, 255, 255, 0.045);   /* glassy cards */
-  --surface-solid: #15131f;                /* for menus that need to be opaque */
-  --text: #eeeaf6;
+  --surface: rgba(255, 255, 255, 0.045);
+--surface-solid: #15131f;
+--text: #eeeaf6;
   --muted: #a39fb5;
   --line: rgba(255, 255, 255, 0.09);
   --accent: #a78bfa;
@@ -30,8 +30,6 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
-
-/* Gradient layer: fixed, so it stays still while content scrolls */
 body::before {
   content: '';
   position: fixed;
@@ -45,8 +43,6 @@ body::before {
     linear-gradient(160deg, #0b0a14 0%, #0e0b22 50%, #07060d 100%);
   animation: aurora-drift 40s ease-in-out infinite alternate;
 }
-
-/* Faint grain layer: removes banding on the dark gradient */
 body::after {
   content: '';
   position: fixed;
@@ -73,11 +69,6 @@ button {
   background: var(--accent);
   color: white;
 }
-
-/* =========================================
-   FOOTER
-   ========================================= */
-
 .site-footer {
   display: flex;
   align-items: center;

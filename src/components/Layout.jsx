@@ -5,7 +5,6 @@ import { NAV_ITEMS, SITE } from '../data/site'
 export default function Layout({ pageId, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Fade-in on scroll for every .reveal element on this page.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {

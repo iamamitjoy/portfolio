@@ -17,7 +17,6 @@ export default function App({ pageId }) {
   const Page = PAGE_COMPONENTS[resolvedPageId]
 
   useEffect(() => {
-    // Old one-page links like /#about -> /about
     if (resolvedPageId === 'home') {
       const legacy = NAV_ITEMS.find((item) => `#${item.id}` === window.location.hash)
       if (legacy) window.location.replace(legacy.path)

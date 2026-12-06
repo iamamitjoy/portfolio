@@ -1,7 +1,3 @@
-// Single source of truth for the whole site.
-// Used by React (the pages) AND by vite.config.js (HTML <head>, JSON-LD, sitemap).
-// Keep this file free of imports so Node can read it at build time.
-
 export const SITE = {
   url: 'https://amitjoy.vercel.app',
   name: 'Amit Paul Joy',
@@ -24,12 +20,6 @@ export const SITE = {
 export const MAILTO = `mailto:${SITE.email}`
 export const twoDigits = (n) => String(n).padStart(2, '0')
 
-// ─── PAGES ──────────────────────────────────────────────────────────────
-// Each page's <title>, meta description, og:title, og:description,
-// heading, nav label and sitemap entry all come from here.
-//   title       → browser tab + Google result headline (≈60 chars max)
-//   description → Google result snippet + social share text (≈150 chars)
-//   heading     → the visible <h1> on the page
 const PAGE_LIST = [
   {
     id: 'home',
@@ -107,7 +97,6 @@ export const PAGES = PAGE_LIST.map((page, index) => {
     ...page,
     path: isHome ? '/' : `/${page.id}`,
     file: isHome ? 'index' : page.id,
-    // Fallback only used if you add a page and forget to write a title.
     title: page.title ?? `${page.label} | ${SITE.name}`,
     eyebrow: page.eyebrow && `${twoDigits(index)} / ${page.eyebrow}`,
   }
@@ -116,7 +105,6 @@ export const PAGES = PAGE_LIST.map((page, index) => {
 export const PAGE_BY_ID = Object.fromEntries(PAGES.map((page) => [page.id, page]))
 export const NAV_ITEMS = PAGES.filter((page) => page.id !== 'home')
 
-// Icon is looked up by the lowercase label (see components/Icons.jsx).
 export const social = [
   { label: 'Facebook', url: 'https://www.facebook.com/Its.Amit.Joy/' },
   { label: 'X', url: 'https://x.com/IamAmitJoy' },
@@ -129,7 +117,6 @@ export const social = [
   { label: 'Snapchat', url: 'https://www.snapchat.com/@iamamitjoy' },
 ]
 
-// `logo` = file name in public/assets/institutions/ (without .png)
 export const education = [
   {
     degree: 'M.Sc. in Information Systems Security',
@@ -169,7 +156,6 @@ export const education = [
   },
 ]
 
-// Set `current: true` on a job to publish it as `worksFor` in search data.
 export const work = [
   {
     name: 'Ddesk IT Limited',
@@ -182,9 +168,6 @@ export const work = [
   },
 ]
 
-// `image` = file name in public/assets/skills/ (any format: .svg, .png, .webp, .jpg)
-// `photo: true` = the image fills the whole tile (photos, Adobe app icons)
-// `mono: true` = single-colour SVG icon, painted in the site accent colour
 export const skills = [
   {
     category: 'Operating Systems',
@@ -255,8 +238,6 @@ export const skills = [
 
 
 
-// `image` & `flag` = file names in public/assets/hobbies/ (optional — falls back to `icon` or initials)
-// `photo: true` = the image fills the whole tile edge-to-edge
 export const hobbies = [
   {
     category: 'Travelling',

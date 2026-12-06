@@ -15,7 +15,6 @@ function SkillLogo({ skill }) {
   const [failed, setFailed] = useState(false)
   const imgRef = useRef(null)
 
-  // Catches images that failed to load before the page became interactive
   useEffect(() => {
     const img = imgRef.current
     if (img && img.complete && img.naturalWidth === 0) setFailed(true)

@@ -1,14 +1,11 @@
 import { PAGE_BY_ID } from '../data/site'
 
-// Change this once and every page's main heading changes with it.
-const HeadingTag = 'h1'
-
 export function PageHeading({ id }) {
   const { eyebrow, heading, intro } = PAGE_BY_ID[id]
   return (
     <>
       <p className="eyebrow">{eyebrow}</p>
-      <HeadingTag className="page-title">{heading}</HeadingTag>
+      <h1 className="page-title">{heading}</h1>
       {intro && <p className={`${id}-intro`}>{intro}</p>}
     </>
   )

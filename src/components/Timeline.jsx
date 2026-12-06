@@ -27,7 +27,6 @@ function TimelineItem({ item }) {
   return (
     <article className="timeline-item reveal institution-item">
       <span className="timeline-dot" />
-      {/* Same URL as the name link, so hide this duplicate from keyboard and screen readers */}
       <ExternalLink className="institution-logo-link" href={item.website} tabIndex={-1} aria-hidden="true">
         <img
           className="institution-logo"
