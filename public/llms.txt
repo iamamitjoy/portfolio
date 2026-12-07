@@ -5,6 +5,7 @@
 - [Home](https://amitjoy.vercel.app/)
 - [About](https://amitjoy.vercel.app/about)
 - [Education](https://amitjoy.vercel.app/education)
+- [Research](https://amitjoy.vercel.app/research)
 - [Work](https://amitjoy.vercel.app/experience)
 - [Skills](https://amitjoy.vercel.app/skills)
 - [Hobbies](https://amitjoy.vercel.app/hobbies)
