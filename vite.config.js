@@ -11,6 +11,14 @@ const FILE_BY_PATH = Object.fromEntries(
   PAGES.filter((page) => page.path !== '/').map((page) => [page.path, `/${page.file}.html`]),
 )
 
+function rewriteCleanUrls(req, _res, next) {
+  const [pathname, query = ''] = req.url.split('?')
+  const cleanPath = pathname.replace(/\/$/, '') || '/'
+  const file = FILE_BY_PATH[cleanPath]
+  if (file) req.url = query ? `${file}?${query}` : file
+  next()
+}
+
 function htmlPages() {
   return {
     name: 'html-pages',
@@ -26,28 +34,15 @@ function htmlPages() {
     },
 
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const [pathname, query = ''] = req.url.split('?')
-        const cleanPath = pathname.replace(/\/$/, '') || '/'
-        const file = FILE_BY_PATH[cleanPath]
-        if (file) req.url = query ? `${file}?${query}` : file
-        next()
-      })
-
-      server.middlewares.use('/sitemap.xml', (req, res) => {
+      server.middlewares.use(rewriteCleanUrls)
+      server.middlewares.use('/sitemap.xml', (_req, res) => {
         res.setHeader('Content-Type', 'application/xml; charset=utf-8')
         res.end(renderSitemap())
       })
     },
 
     configurePreviewServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const [pathname, query = ''] = req.url.split('?')
-        const cleanPath = pathname.replace(/\/$/, '') || '/'
-        const file = FILE_BY_PATH[cleanPath]
-        if (file) req.url = query ? `${file}?${query}` : file
-        next()
-      })
+      server.middlewares.use(rewriteCleanUrls)
     },
 
     generateBundle() {

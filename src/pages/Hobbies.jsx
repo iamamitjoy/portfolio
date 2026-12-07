@@ -1,26 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icons'
 import PageSection from '../components/PageSection'
+import TileLogo from '../components/TileLogo'
+import { handlePointerMove, initials, useImageFallback } from '../lib/tiles'
 import { hobbies, twoDigits } from '../data/site'
 
-function initials(name) {
-  return name
-    .split(/[\s.]+/)
-    .filter(Boolean)
-    .map((word) => word[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-}
-
 function RegionFlag({ flag, code, title }) {
-  const [failed, setFailed] = useState(false)
-  const imgRef = useRef(null)
-
-  useEffect(() => {
-    const img = imgRef.current
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true)
-  }, [])
+  const { failed, imgRef, onError } = useImageFallback()
 
   return (
     <span className="travel-flag" aria-hidden="true">
@@ -33,7 +18,7 @@ function RegionFlag({ flag, code, title }) {
           height="20"
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={onError}
         />
       ) : (
         <span className="travel-flag-fallback">{code || initials(title)}</span>
@@ -42,59 +27,21 @@ function RegionFlag({ flag, code, title }) {
   )
 }
 
-function HobbyLogo({ item }) {
-  const [failed, setFailed] = useState(false)
-  const imgRef = useRef(null)
-
-  useEffect(() => {
-    const img = imgRef.current
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true)
-  }, [])
-
-  return (
-    <span className={`skill-logo${item.photo ? ' is-photo' : ''}`} aria-hidden="true">
-      {item.image && !failed ? (
-        <img
-          ref={imgRef}
-          src={`/assets/hobbies/${item.image}`}
-          alt=""
-          width="64"
-          height="64"
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
-      ) : item.icon ? (
-        <Icon name={item.icon} />
-      ) : (
-        <span className="skill-logo-fallback">{initials(item.name)}</span>
-      )}
-    </span>
-  )
-}
-
-function handlePointerMove(event) {
-  const tile = event.currentTarget
-  const rect = tile.getBoundingClientRect()
-  tile.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-  tile.style.setProperty('--my', `${event.clientY - rect.top}px`)
-}
-
 function TileGrid({ items, startIndex = 0, columns }) {
   return (
-    <ul
-      className="skill-tiles"
-      style={columns ? { '--cols': columns } : undefined}
-    >
+    <ul className="skill-tiles" style={columns ? { '--cols': columns } : undefined}>
       {items.map((item, i) => {
         const content = (
           <>
             {item.url && (
-              <span className="skill-tile-ext" aria-hidden="true">
-                ↗
-              </span>
+              <span className="skill-tile-ext" aria-hidden="true">{'\u2197'}</span>
             )}
-            <HobbyLogo item={item} />
+            <TileLogo
+              src={item.image && `/assets/hobbies/${item.image}`}
+              name={item.name}
+              photo={item.photo}
+              icon={item.icon && <Icon name={item.icon} />}
+            />
             <span className="skill-tile-name">{item.name}</span>
             {item.use && <span className="skill-tile-use">{item.use}</span>}
           </>
@@ -126,6 +73,7 @@ function TileGrid({ items, startIndex = 0, columns }) {
     </ul>
   )
 }
+
 
 export default function Hobbies() {
   return (

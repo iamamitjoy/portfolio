@@ -145,12 +145,8 @@ export function renderPage(page) {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="/gtm-init.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${SITE.themeColor}" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48"/>

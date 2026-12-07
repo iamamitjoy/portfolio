@@ -1,11 +1,26 @@
-import { PAGE_BY_ID } from '../data/site'
+import { PAGE_BY_ID, SITE } from '../data/site'
+
+// Wraps the person's name in a span so CSS can keep it on one line.
+function withNameSpan(text) {
+  const start = text.indexOf(SITE.name)
+  if (start === -1) return text
+
+  return (
+    <>
+      {text.slice(0, start)}
+      <span className="title-name">{SITE.name}</span>
+      {text.slice(start + SITE.name.length)}
+    </>
+  )
+}
 
 export function PageHeading({ id }) {
   const { eyebrow, heading, intro } = PAGE_BY_ID[id]
+
   return (
     <>
       <p className="eyebrow">{eyebrow}</p>
-      <h1 className="page-title">{heading}</h1>
+      <h1 className="page-title">{withNameSpan(heading)}</h1>
       {intro && <p className={`${id}-intro`}>{intro}</p>}
     </>
   )

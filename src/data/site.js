@@ -103,7 +103,7 @@ export const PAGES = PAGE_LIST.map((page, index) => {
 })
 
 export const PAGE_BY_ID = Object.fromEntries(PAGES.map((page) => [page.id, page]))
-export const NAV_ITEMS = PAGES.filter((page) => page.id !== 'home')
+export const NAV_ITEMS = PAGES
 
 export const social = [
   { label: 'Facebook', url: 'https://www.facebook.com/Its.Amit.Joy/' },

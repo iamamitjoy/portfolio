@@ -1,12 +1,32 @@
+import Button from '../components/Button'
 import { PageHeading } from '../components/PageSection'
-import { MAILTO } from '../data/site'
+import { MAILTO, SITE, social } from '../data/site'
+
+const PROFILE_LINKS = social.filter(
+  ({ label, url }) => url && ['LinkedIn', 'GitHub'].includes(label),
+)
 
 export default function Contact() {
   return (
     <section className="contact-section page-panel">
       <div className="contact-content reveal">
         <PageHeading id="contact" />
-        <a className="button primary" href={MAILTO}>Send me an email</a>
+        <a className="contact-email" href={MAILTO}>{SITE.email}</a>
+
+        <div className="contact-actions">
+          <Button href={MAILTO} icon="email">Send me an email</Button>
+          {PROFILE_LINKS.map(({ label, url }) => (
+            <Button
+              key={label}
+              variant="secondary"
+              href={url}
+              icon={label.toLowerCase()}
+              external
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
       </div>
     </section>
   )

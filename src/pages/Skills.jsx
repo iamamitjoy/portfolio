@@ -1,51 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
 import PageSection from '../components/PageSection'
+import TileLogo from '../components/TileLogo'
+import { handlePointerMove } from '../lib/tiles'
 import { skills, twoDigits } from '../data/site'
-
-function initials(name) {
-  return name
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-}
-
-function SkillLogo({ skill }) {
-  const [failed, setFailed] = useState(false)
-  const imgRef = useRef(null)
-
-  useEffect(() => {
-    const img = imgRef.current
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true)
-  }, [])
-
-  return (
-    <span className={`skill-logo${skill.photo ? ' is-photo' : ''}`} aria-hidden="true">
-      {skill.image && !failed ? (
-        <img
-          ref={imgRef}
-          src={`/assets/skills/${skill.image}`}
-          alt=""
-          width="64"
-          height="64"
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span className="skill-logo-fallback">{initials(skill.name)}</span>
-      )}
-    </span>
-  )
-}
-
-function handlePointerMove(event) {
-  const tile = event.currentTarget
-  const rect = tile.getBoundingClientRect()
-  tile.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-  tile.style.setProperty('--my', `${event.clientY - rect.top}px`)
-}
 
 export default function Skills() {
   return (
@@ -60,7 +16,7 @@ export default function Skills() {
               <span className="capability-number">{twoDigits(index + 1)}</span>
               <span className="capability-status">
                 <span aria-hidden="true" />
-                {group.skills.length} {group.skills.length === 1 ? 'skill' : 'skills'}
+                {`${group.skills.length} ${group.skills.length === 1 ? 'skill' : 'skills'}`}
               </span>
             </div>
 
@@ -77,7 +33,11 @@ export default function Skills() {
                   style={{ '--i': i }}
                   onPointerMove={handlePointerMove}
                 >
-                  <SkillLogo skill={skill} />
+                  <TileLogo
+                    src={skill.image && `/assets/skills/${skill.image}`}
+                    name={skill.name}
+                    photo={skill.photo}
+                  />
                   <span className="skill-tile-name">{skill.name}</span>
                   {skill.use && <span className="skill-tile-use">{skill.use}</span>}
                 </li>

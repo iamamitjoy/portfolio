@@ -17,12 +17,19 @@ export default function Layout({ pageId, children }) {
       },
       { threshold: 0.08 },
     )
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element))
+    document.querySelectorAll('.reveal').forEach((element) => {
+      // Fix: App.css only hides `.reveal.reveal-pending:not(.visible)`,
+      // so the pending class must be added here before observing.
+      element.classList.add('reveal-pending')
+      observer.observe(element)
+    })
     return () => observer.disconnect()
   }, [])
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
+
       <header className="header">
         <a className="brand" href="/">
           <span>{SITE.shortName}</span>
@@ -55,7 +62,7 @@ export default function Layout({ pageId, children }) {
 
       </header>
 
-      <main className="page-content">{children}</main>
+      <main id="main" className="page-content" tabIndex={-1}>{children}</main>
 
       <footer className="site-footer">
         <a href="/">Home</a>

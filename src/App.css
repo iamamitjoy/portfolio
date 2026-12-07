@@ -1,5 +1,5 @@
 :root {
-  --content-width: 840px;
+  --content-width: 1120px;
   --content-padding: 56px;
 }
 .header {
@@ -23,25 +23,93 @@ padding: 0 clamp(24px, 3vw, 48px);
   box-sizing: border-box;
 }
 
+/* Animatable angle for the spinning ring */
+@property --brand-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .brand {
   display: grid;
   width: 63px;
   height: 63px;
   flex-shrink: 0;
   place-items: center;
-
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: 50%;
   background:
     linear-gradient(var(--bg), var(--bg)) padding-box,
-    linear-gradient(120deg, var(--accent), var(--accent-2)) border-box;
-
+    conic-gradient(
+      from var(--brand-angle),
+      var(--accent),
+      var(--accent-2) 30%,
+      color-mix(in srgb, var(--accent) 15%, transparent) 55%,
+      color-mix(in srgb, var(--accent) 15%, transparent) 85%,
+      var(--accent)
+    ) border-box;
   color: var(--text);
   font-family: var(--display);
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
   text-align: center;
+  animation: brand-spin 8s linear infinite;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 300ms ease;
+}
+
+/* Text with a shine that sweeps across on hover */
+.brand span {
+  background: linear-gradient(
+    110deg,
+    var(--text) 40%,
+    var(--accent-2) 50%,
+    var(--text) 60%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transition: background-position 700ms ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.brand:hover span,
+.brand:focus-visible span {
+  background-position: 0 0;
+}
+
+.brand:active {
+  transform: scale(0.97);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+@keyframes brand-spin {
+  to { --brand-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .brand span {
+    animation: none;
+    transition: none;
+  }
 }
 
 .menu-button {
@@ -246,43 +314,176 @@ footer a:hover {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 
   margin-top: 34px;
 }
+/* ---------- Buttons ---------- */
 .button {
+  --mx: 50%;
+  --my: 50%;
+  --glow: rgb(255 255 255 / 0.4);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
-  min-height: 48px;
+  min-height: 50px;
   align-items: center;
   justify-content: center;
-
-  padding: 0 22px;
-
-  border: 1px solid var(--text);
+  gap: 10px;
+  padding: 0 24px;
+  border: 0;
   border-radius: 999px;
-
   font-size: 14px;
   font-weight: 800;
+  letter-spacing: 0.01em;
   text-decoration: none;
-
+  -webkit-tap-highlight-color: transparent;
   transition:
-    transform 180ms ease,
-    background 180ms ease;
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 240ms ease,
+    background-position 600ms ease,
+    color 240ms ease;
 }
 
-.button:hover {
-  transform: translateY(-3px);
+/* Cursor-following glow (position set by handlePointerMove) */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(140px circle at var(--mx) var(--my), var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 240ms ease;
 }
 
-.primary {
-  background: var(--text);
+.button-icon {
+  display: inline-grid;
+  place-items: center;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.button-icon svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Primary: violet → teal gradient */
+.button.primary {
   color: var(--bg);
+  background: linear-gradient(
+    110deg,
+    var(--accent) 0%,
+    #c4b5fd 30%,
+    var(--accent-2) 60%,
+    var(--accent) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 10px 28px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-.secondary {
-  background: transparent;
-  color: var(--text);
+/* Light sweep: runs every few seconds, and once more on hover */
+.button.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: button-sheen 5s ease-in-out infinite;
 }
+
+/* Secondary: frosted glass with a gradient outline on hover */
+.button.secondary {
+  --glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-solid) 55%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.button.secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+/* Hover effects only on devices that can actually hover */
+@media (hover: hover) {
+  .button:hover { transform: translateY(-3px); }
+  .button:hover::after { opacity: 1; }
+  .button:hover .button-icon.end { transform: translateX(4px); }
+  .button:hover .button-icon.start { transform: rotate(-10deg) scale(1.12); }
+
+  .button.primary:hover {
+    background-position: 100% 50%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 18px 40px color-mix(in srgb, var(--accent) 40%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .button.primary:hover::before { animation: button-sheen-hover 750ms ease forwards; }
+
+  .button.secondary:hover {
+    color: #fff;
+    box-shadow:
+      inset 0 0 0 1px transparent,
+      0 14px 34px color-mix(in srgb, var(--accent-2) 16%, transparent);
+  }
+  .button.secondary:hover::before { opacity: 1; }
+}
+
+.button:active {
+  transform: translateY(-1px) scale(0.98);
+  transition-duration: 90ms;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+.button:focus-visible::after,
+.button.secondary:focus-visible::before { opacity: 1; }
+
+@keyframes button-sheen {
+  0%, 75% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes button-sheen-hover {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button .button-icon { transform: none !important; transition: none; }
+  .button.primary::before { display: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .social-row {
   display: flex;
   flex-wrap: wrap;
@@ -407,6 +608,18 @@ footer a:hover {
   font-size: clamp(46px, 7vw, 76px);
   line-height: 1;
   letter-spacing: -0.055em;
+}
+
+/* Even out line lengths when a heading wraps, instead of leaving one word alone */
+.page-title {
+  text-wrap: balance;
+}
+
+/* Keep the name together, except on very small phones where it might not fit */
+@media (min-width: 480px) {
+  .title-name {
+    white-space: nowrap;
+  }
 }
 .about-grid {
   display: grid;
@@ -1386,40 +1599,83 @@ padding-top: 34px;
   display: grid;
   min-height: 460px;
   place-items: center;
-
   padding: 80px 24px;
-
-  background: var(--text);
-  color: var(--bg);
-
+  color: var(--text);
   text-align: center;
   box-sizing: border-box;
 }
 
-.contact-content {
-  max-width: 760px;
+.contact-section .contact-content {
+  width: 100%;
+  max-width: 820px;
+  padding: 56px 40px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 96%, transparent),
+    color-mix(in srgb, var(--accent) 6%, var(--surface))
+  );
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--accent) 10%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .contact-section .eyebrow {
   color: var(--accent);
 }
 
-.contact-section h2 {
-  color: var(--bg);
-}
-
-.contact-section p:not(.eyebrow) {
-  margin: 22px 0 28px;
-
-  color: color-mix(in srgb, var(--bg) 68%, transparent);
-}
-
-.contact-section .button {
-  border-color: var(--bg);
-
-  background: var(--bg);
+.contact-section .page-title {
   color: var(--text);
+  font-size: clamp(38px, 6vw, 62px);
 }
+
+.contact-section .contact-intro {
+  max-width: 520px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.contact-email {
+  display: inline-block;
+  margin: 28px 0 26px;
+  color: var(--accent-2);
+  font-family: var(--display);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .contact-section .contact-content {
+    padding: 40px 22px;
+    border-radius: 22px;
+  }
+
+  .contact-actions .button {
+    width: 100%;
+  }
+}
+
 footer {
   display: flex;
   min-height: 90px;
@@ -1660,6 +1916,11 @@ svg {
   animation: page-panel-enter 420ms ease both;
 }
 
+.page-content > .hero,
+.page-content > .section {
+  max-width: var(--content-width);
+}
+
 .page-content > .hero {
   min-height: calc(100vh - 78px);
   padding-top: 70px;
@@ -1843,7 +2104,8 @@ footer {
     animation: none;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.reveal-pending:not(.visible) {
     opacity: 1;
     transform: none;
     transition: none;
@@ -2202,11 +2464,6 @@ height: 40px;
     gap: 8px;
     justify-self: center;
   }
-
-  .site-footer .footer-social a {
-    width: 34px;
-    height: 34px;
-  }
 }
 @media (min-width: 1100px) {
   .site-footer {
@@ -2267,14 +2524,6 @@ height: 40px;
     background: rgba(167, 139, 250, 0.12);
   }
 }
-.capability-card.is-wide {
-  grid-column: 1 / -1;
-}
-
-.capability-card.is-wide .skill-tiles {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .hobby-subsections {
   display: grid;
   gap: 26px;
@@ -2328,25 +2577,7 @@ height: 40px;
   text-transform: uppercase;
 }
 
-.skill-logo svg {
-  display: block;
-  width: 32px;
-  height: 32px;
-  color: var(--accent);
-  fill: currentColor;
-}
 
-@media (max-width: 900px) {
-  .capability-card.is-wide .skill-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .capability-card.is-wide .skill-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .capability-card.is-wide {
   grid-column: 1 / -1;
 }
@@ -2448,14 +2679,6 @@ height: 40px;
   gap: 10px;
 }
 
-.skill-logo svg {
-  display: block;
-  width: 32px;
-  height: 32px;
-  color: var(--accent);
-  fill: currentColor;
-}
-
 @media (max-width: 900px) {
   .capability-card.is-wide > .skill-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2526,4 +2749,78 @@ height: 40px;
   color: var(--accent);
   opacity: 1;
   transform: translate(2px, -2px);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main:focus {
+  outline: none;
+}
+
+/* About page text */
+.about-lead {
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+
+.about-lead.about-text {
+  max-width: 62ch;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: clamp(16px, 1.5vw, 19px);
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+
+.about-lead.about-text + .about-lead.about-text {
+  margin-top: 18px;
+}
+
+/* Skill logos */
+.skill-logo:has(img[src*="/kalilinux."]) {
+  background: #12161f;
+}
+
+.skill-logo:has(img[src*="/sqlmap."]),
+.skill-logo:has(img[src*="/nmap."]) {
+  padding: 5px;
+}
+
+/* Travel tiles */
+.capability-card.is-wide .travel-region-panel .skill-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+}
+
+/* Give Bangladesh (10 spots) enough room for 2 rows of 5 on desktop;
+   it reflows to 4 columns on narrower screens. */
+@media (min-width: 901px) {
+  .travel-regions {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 0.8fr);
+  }
+}
+
+.travel-region-panel .skill-tile-name {
+  overflow-wrap: break-word;
+}
+
+/* Skill tiles */
+.capability-card:not(.is-wide) .skill-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
 }
