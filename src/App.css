@@ -3012,3 +3012,5 @@ height: 40px;
     transform: none;
   }
 }
+
+html { overflow-anchor: none; }
