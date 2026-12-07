@@ -1,0 +1,71 @@
+import { ExternalLink } from '../components/Links'
+import PageSection from '../components/PageSection'
+import { research } from '../data/site'
+import { handlePointerMove } from '../lib/tiles'
+
+export default function Research() {
+  return (
+    <PageSection id="research" className="research-section">
+      <div className="research-grid">
+        {research.map((item) => (
+          <article
+            key={item.id}
+            className="research-card reveal"
+            onPointerMove={handlePointerMove}
+          >
+            <div className="research-meta">
+              <span className="research-badge">{item.type}</span>
+              <span className="research-date">{item.date}</span>
+            </div>
+
+            <h2 className="research-title">{item.title}</h2>
+            <p className="research-org">
+              {item.degree}
+              <br />
+              {item.institution}
+            </p>
+
+            <p className="research-summary">{item.summary}</p>
+
+            <dl className="research-stats">
+              {item.stats.map(({ value, label }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <ul className="research-highlights">
+              {item.highlights.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+
+            {item.note && <p className="research-note">{item.note}</p>}
+
+            <p className="research-supervisor">
+              <span>Supervisor</span> {item.supervisor}
+            </p>
+
+            <ul className="research-tags" aria-label="Technologies">
+              {item.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+
+            {item.links.length > 0 && (
+              <div className="research-links">
+                {item.links.map(({ label, url }) => (
+                  <ExternalLink key={label} className="button secondary" href={url}>
+                    {label}
+                  </ExternalLink>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </PageSection>
+  )
+}
