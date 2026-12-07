@@ -11,8 +11,8 @@ export default function Home() {
         <h2>{SITE.role}</h2>
         <p className="hero-about">{SITE.about}</p>
         <div className="hero-actions">
-          <Button href="/experience" icon="arrow" iconPosition="end">
-            View my experience
+          <Button href="/research" icon="arrow" iconPosition="end">
+            View my Academic Works
           </Button>
           <Button variant="secondary" href={MAILTO} icon="email">
             Let's connect
