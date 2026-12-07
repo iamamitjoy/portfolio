@@ -57,6 +57,16 @@ const PAGE_LIST = [
       'Work experience of Amit Paul Joy: Senior Executive – Web Development & SEO at Ddesk IT Limited from August 2018 to April 2026 (over 7 years).',
   },
   {
+    id: 'research',
+    label: 'Research',
+    eyebrow: 'Academic work',
+    heading: 'Research & Projects',
+    intro: 'My postgraduate thesis in information systems security and my undergraduate engineering project.',
+    title: 'Research - Audio Steganography & Smart Glove | Amit Paul Joy',
+    description:
+      'Research by Amit Paul Joy: an M.Sc. thesis on encrypted, adaptive LSB audio steganography and a B.Sc. Arduino smart glove for visually impaired people.',
+  },
+  {
     id: 'skills',
     label: 'Skills',
     eyebrow: 'What I know',
@@ -167,6 +177,61 @@ export const work = [
     website: 'https://ddeskitlimited.com/',
   },
 ]
+
+export const research = [
+  {
+    id: 'msc-thesis',
+    type: 'M.Sc. Thesis',
+    date: 'October 2026',
+    title:
+      'Adaptive Foreground-Background LSB Audio Steganography with AES-256-CTR Encryption and Randomized Embedding',
+    degree: 'Masters in Information Systems Security (MISS)',
+    institution: 'Bangladesh University of Professionals (BUP)',
+    supervisor: 'Prof. Dr. Mosabber Uddin Ahmed, University of Dhaka',
+    summary:
+      'An audio steganography framework that hides AES-256-CTR encrypted messages inside WAV files. Louder (foreground) samples carry two bits and quieter (background) samples carry one, embedding positions are shuffled with a seeded PRNG, and a SHA-256 hash lets the receiver detect tampering before extraction.',
+    stats: [
+      { value: '200', label: 'audio clips tested' },
+      { value: '0%', label: 'bit error rate' },
+      { value: '+55%', label: 'capacity vs. LSB-1' },
+      { value: '90+ dB', label: 'PSNR' },
+    ],
+    highlights: [
+      'Evaluated on 200 one-second speech clips from TIMIT and LibriSpeech against five LSB baselines, with an ablation study and threshold sensitivity analysis.',
+      'Recovered every message with a 0% bit error rate on unaltered audio while keeping SNR above 54 dB and PSNR above 90 dB.',
+      'Increased maximum payload by 55% (TIMIT) and 47.5% (LibriSpeech) compared with sequential LSB-1.',
+      'Random Forest and SVM steganalysis detected it less often than sequential LSB-1 (57% vs. 72% Random Forest accuracy on TIMIT).',
+    ],
+    note: 'Designed for unaltered WAV audio: the hash check flagged every modified file, but hidden messages did not survive compression, resampling or filtering.',
+    tags: ['Python', 'AES-256-CTR', 'SHA-256', 'LSB steganography', 'Steganalysis', 'NumPy', 'PyCryptodome', 'scikit-learn'],
+    links: [],
+  },
+  {
+    id: 'smart-glove',
+    type: 'B.Sc. Project',
+    date: 'Session 2015\u201316',
+    title: 'Design & Development of Smart Glove for Visually Impaired People',
+    degree: 'B.Sc. in Electronics and Communication Engineering',
+    institution: 'Institute of Science, Trade & Technology (ISTT), National University',
+    supervisor: 'Md. Robiul Islam, Senior Lecturer, ECE, ISTT',
+    summary:
+      "A wearable assistive glove that warns visually impaired users about nearby obstacles and lets them call for help. An ultrasonic sensor measures distance, and anything closer than 30 cm triggers a buzzer, a vibration motor and an LED. Pressing a button sends an SOS text with a Google Maps link to the user's GPS location and calls a saved contact.",
+    stats: [
+      { value: '30 cm', label: 'alert distance' },
+      { value: '1 press', label: 'SOS with GPS location' },
+      { value: 'BDT 3,570', label: 'total parts cost' },
+    ],
+    highlights: [
+      'Built on an Arduino Uno with an HC-SR04 ultrasonic sensor and a SIM808 GPS/GSM shield, programmed in C++ (Arduino).',
+      'Calculates distance from the ultrasonic echo time and alerts the user through sound and vibration.',
+      'Designed as a low-cost wearable alternative to a white cane or guide dog.',
+    ],
+    note: 'Prototype limitations: it cannot detect low-level obstacles and is not designed for use in rain.',
+    tags: ['Arduino Uno', 'C++', 'HC-SR04', 'SIM808', 'GPS/GSM', 'Embedded systems', 'Assistive technology'],
+    links: [],
+  },
+]
+
 
 export const skills = [
   {
