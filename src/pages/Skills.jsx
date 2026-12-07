@@ -2,6 +2,7 @@ import PageSection from '../components/PageSection'
 import TileLogo from '../components/TileLogo'
 import { handlePointerMove } from '../lib/tiles'
 import { skills, twoDigits } from '../data/site'
+import Icon from '../components/Icons'
 
 export default function Skills() {
   return (
@@ -33,11 +34,12 @@ export default function Skills() {
                   style={{ '--i': i }}
                   onPointerMove={handlePointerMove}
                 >
-                  <TileLogo
-                    src={skill.image && `/assets/skills/${skill.image}`}
-                    name={skill.name}
-                    photo={skill.photo}
-                  />
+                <TileLogo
+                  src={skill.image && `/assets/skills/${skill.image}`}
+                  name={skill.name}
+                  photo={skill.photo}
+                  icon={skill.icon && <Icon name={skill.icon} />}
+                />
                   <span className="skill-tile-name">{skill.name}</span>
                   {skill.use && <span className="skill-tile-use">{skill.use}</span>}
                 </li>
