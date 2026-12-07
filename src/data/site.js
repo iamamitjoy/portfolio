@@ -182,6 +182,7 @@ export const research = [
   {
     id: 'msc-thesis',
     type: 'M.Sc. Thesis',
+    status: 'Manuscript in preparation',
     date: 'October 2026',
     title:
       'Adaptive Foreground-Background LSB Audio Steganography with AES-256-CTR Encryption and Randomized Embedding',
@@ -189,23 +190,23 @@ export const research = [
     institution: 'Bangladesh University of Professionals (BUP)',
     supervisor: 'Prof. Dr. Mosabber Uddin Ahmed, University of Dhaka',
     summary:
-      'An audio steganography framework that hides AES-256-CTR encrypted messages inside WAV files. Louder (foreground) samples carry two bits and quieter (background) samples carry one, embedding positions are shuffled with a seeded PRNG, and a SHA-256 hash lets the receiver detect tampering before extraction.',
+      'A secure audio steganography framework that hides encrypted messages inside WAV files. It combines AES-256 encryption, signal-dependent embedding that adapts to the loudness of the audio, randomized placement of hidden bits, and a SHA-256 check that detects tampering before extraction.',
     stats: [
-      { value: '200', label: 'audio clips tested' },
-      { value: '0%', label: 'bit error rate' },
-      { value: '+55%', label: 'capacity vs. LSB-1' },
-      { value: '90+ dB', label: 'PSNR' },
+      { value: '200', label: 'speech clips evaluated' },
+      { value: '2', label: 'public datasets' },
+      { value: 'AES-256', label: 'message encryption' },
+      { value: 'SHA-256', label: 'tamper detection' },
     ],
     highlights: [
-      'Evaluated on 200 one-second speech clips from TIMIT and LibriSpeech against five LSB baselines, with an ablation study and threshold sensitivity analysis.',
-      'Recovered every message with a 0% bit error rate on unaltered audio while keeping SNR above 54 dB and PSNR above 90 dB.',
-      'Increased maximum payload by 55% (TIMIT) and 47.5% (LibriSpeech) compared with sequential LSB-1.',
-      'Random Forest and SVM steganalysis detected it less often than sequential LSB-1 (57% vs. 72% Random Forest accuracy on TIMIT).',
+      'Built the full encoder and decoder in Python and compared them with standard LSB methods.',
+      'Achieved higher embedding capacity than one-bit LSB while keeping audio distortion low.',
+      'Evaluated detectability with machine-learning steganalysis and tested resistance to common audio attacks.',
     ],
-    note: 'Designed for unaltered WAV audio: the hash check flagged every modified file, but hidden messages did not survive compression, resampling or filtering.',
-    tags: ['Python', 'AES-256-CTR', 'SHA-256', 'LSB steganography', 'Steganalysis', 'NumPy', 'PyCryptodome', 'scikit-learn'],
+    note: 'Full results will be shared after peer-reviewed publication.',
+    tags: ['Python', 'AES-256-CTR', 'SHA-256', 'Audio steganography', 'Steganalysis', 'scikit-learn'],
     links: [],
   },
+
   {
     id: 'smart-glove',
     type: 'B.Sc. Project',
