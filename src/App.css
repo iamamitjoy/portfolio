@@ -2930,7 +2930,8 @@ height: 40px;
 
 .research-stats > div {
   display: flex;
-  flex-direction: column-reverse; /* value on top, label below */
+  flex-direction: column;      /* normal direction: content starts at the top */
+  justify-content: flex-start;
   gap: 4px;
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -2939,6 +2940,7 @@ height: 40px;
 }
 
 .research-stats dd {
+  order: -1;                   /* shows the number above the label */
   margin: 0;
   font-family: var(--display);
   font-size: 22px;
@@ -2948,6 +2950,7 @@ height: 40px;
   background-clip: text;
   color: transparent;
 }
+
 
 .research-stats dt {
   color: var(--muted);
@@ -3011,6 +3014,14 @@ height: 40px;
   .research-card:hover {
     transform: none;
   }
+}
+
+.research-status {
+  padding: 6px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 html { overflow-anchor: none; }
