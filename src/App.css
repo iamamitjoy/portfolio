@@ -2824,3 +2824,191 @@ height: 40px;
 .capability-card:not(.is-wide) .skill-tiles {
   grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
 }
+
+/* ---------- Research page ---------- */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.research-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  transition: border-color 300ms ease, transform 300ms ease;
+}
+
+/* Cursor-following glow (uses --mx / --my from handlePointerMove) */
+.research-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 60%
+  );
+  transition: opacity 300ms ease;
+}
+
+.research-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateY(-3px);
+}
+
+.research-card:hover::before {
+  opacity: 1;
+}
+
+.research-card > * {
+  position: relative; /* keep content above the glow */
+  margin: 0;
+}
+
+.research-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.research-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.research-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.research-title {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.research-org,
+.research-supervisor {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.research-supervisor span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.research-summary {
+  line-height: 1.7;
+}
+
+.research-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.research-stats > div {
+  display: flex;
+  flex-direction: column-reverse; /* value on top, label below */
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.research-stats dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.research-stats dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.research-highlights {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.research-highlights li::marker {
+  color: var(--accent-2);
+}
+
+.research-note {
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--accent-2) 8%, transparent);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.research-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.research-tags li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--tag);
+  font-size: 13px;
+}
+
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .research-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-card,
+  .research-card::before {
+    transition: none;
+  }
+
+  .research-card:hover {
+    transform: none;
+  }
+}

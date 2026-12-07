@@ -5,12 +5,13 @@ import { NAV_ITEMS } from './data/site'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Education from './pages/Education'
+import Research from './pages/Research'
 import Experience from './pages/Experience'
 import Hobbies from './pages/Hobbies'
 import Home from './pages/Home'
 import Skills from './pages/Skills'
 
-const PAGE_COMPONENTS = { home: Home, about: About, education: Education, experience: Experience, skills: Skills, hobbies: Hobbies, contact: Contact }
+const PAGE_COMPONENTS = { home: Home, about: About, education: Education, experience: Experience, research: Research, skills: Skills, hobbies: Hobbies, contact: Contact }
 
 export default function App({ pageId }) {
   const resolvedPageId = Object.hasOwn(PAGE_COMPONENTS, pageId) ? pageId : 'home'
