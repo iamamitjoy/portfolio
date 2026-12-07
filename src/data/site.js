@@ -66,17 +66,16 @@ const PAGE_LIST = [
     description:
       'Research by Amit Paul Joy: an M.Sc. thesis on encrypted, adaptive LSB audio steganography and a B.Sc. Arduino smart glove for visually impaired people.',
   },
-  {
+{
     id: 'skills',
     label: 'Skills',
     eyebrow: 'What I know',
     heading: 'Skills',
     intro:
       'A combination of web development, information security, productivity, and digital media skills.',
-    title: 'Skills - Pentest Tools, Web Development & SEO | Amit Paul Joy',
+    title: 'Skills - Cybersecurity, Forensics, Web Dev & SEO | Amit Paul Joy',
     description:
-      'Skills of Amit Paul Joy: Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, cryptography, Python, web development with HTML, CSS, WordPress, and SEO.',
-
+      'Explore Amit Paul Joy’s skills in cybersecurity, digital forensics, vulnerability assessment, cryptography, Python, web development, WordPress, and SEO.',
   },
   {
     id: 'hobbies',
@@ -285,17 +284,16 @@ export const skills = [
     ],
   },
   {
-    category: 'Security Testing Tools',
+    category: 'Security & Digital Forensics',
     description:
-      'Tools for network scanning, exploitation, web application testing, traffic analysis and password auditing.',
+      'Evaluating networks and web applications, inspecting traffic, auditing credentials, and acquiring forensic evidence.',
     skills: [
-      { name: 'Nmap', use: 'Network scanning', image: 'nmap.png' },
-      { name: 'Metasploit', use: 'Exploitation framework', image: 'metasploit.svg' },
-      { name: 'Burp Suite', use: 'Web app testing', image: 'burpsuite.svg' },
-      { name: 'Wireshark', use: 'Packet analysis', image: 'wireshark.svg' },
-      { name: 'sqlmap', use: 'SQL injection testing', image: 'sqlmap.png' },
-      { name: 'John the Ripper', use: 'Password auditing', image: 'john.webp', photo: true },
-      { name: 'Hashcat', use: 'Password recovery', image: 'hashcat.svg' },
+      { name: 'Network Auditing', use: 'Host & service review', icon: 'network' },
+      { name: 'Vulnerability Assessment', use: 'Security & risk evaluation', icon: 'vulnerability' },
+      { name: 'Web App Security', use: 'Vulnerability & injection testing', icon: 'webapp' },
+      { name: 'Traffic Analysis', use: 'Packet inspection', icon: 'traffic' },
+      { name: 'Credential Auditing', use: 'Password security review', icon: 'credential' },
+      { name: 'Digital Forensics', use: 'Disk imaging & evidence', icon: 'forensics' },
     ],
   },
 ]
