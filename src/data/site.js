@@ -2,7 +2,7 @@ export const SITE = {
   url: 'https://amitjoy.vercel.app',
   name: 'Amit Paul Joy',
   shortName: 'Amit Joy',
-  alternateNames: ['Amit Joy', 'APJ'],
+  alternateNames: ['Amit Joy', 'Amit', 'Joy'],
   role: 'Information Systems Security Professional',
   location: 'Bangladesh',
   email: 'iamamitjoy@gmail.com',
