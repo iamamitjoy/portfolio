@@ -15,12 +15,16 @@ export default function Button({
     </span>
   )
 
-  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const Tag = props.href ? 'a' : 'button'
+  const externalProps =
+    Tag === 'a' && external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  const buttonProps = Tag === 'button' && !props.type ? { type: 'button' } : {}
 
   return (
-    <a
+    <Tag
       className={`button ${variant}`}
       onPointerMove={handlePointerMove}
+      {...buttonProps}
       {...externalProps}
       {...props}
     >
@@ -30,6 +34,6 @@ export default function Button({
         {external && <span className="visually-hidden"> (opens in new tab)</span>}
       </span>
       {iconPosition === 'end' && iconEl}
-    </a>
+    </Tag>
   )
 }

@@ -36,6 +36,7 @@ body::before {
   inset: -20%;
   z-index: -2;
   pointer-events: none;
+  will-change: transform;
   background:
     radial-gradient(ellipse 50% 40% at 15% 10%, rgba(109, 40, 217, 0.38), transparent 70%),
     radial-gradient(ellipse 45% 35% at 85% 20%, rgba(13, 148, 136, 0.22), transparent 70%),

@@ -14,13 +14,12 @@ export default function Research() {
             onPointerMove={handlePointerMove}
           >
             <div className="research-meta">
-            <div className="research-labels">
+              <div className="research-labels">
                 <span className="research-badge">{item.type}</span>
                 {item.status && <span className="research-status">{item.status}</span>}
+              </div>
+              <span className="research-date">{item.date}</span>
             </div>
-            <span className="research-date">{item.date}</span>
-            </div>
-
 
             <h2 className="research-title">{item.title}</h2>
             <p className="research-org">
@@ -34,8 +33,8 @@ export default function Research() {
             <dl className="research-stats">
               {item.stats.map(({ value, label }) => (
                 <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <dt>{value}</dt>
+                  <dd>{label}</dd>
                 </div>
               ))}
             </dl>

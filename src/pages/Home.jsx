@@ -1,4 +1,3 @@
-import { SocialLinks } from '../components/Links'
 import { MAILTO, SITE } from '../data/site'
 import Button from '../components/Button'
 
@@ -26,7 +25,7 @@ export default function Home() {
         <img
           className="avatar"
           src="/assets/profile.jpg"
-          alt={SITE.name}
+          alt={`Portrait photo of ${SITE.name}`}
           width="894"
           height="894"
           fetchPriority="high"

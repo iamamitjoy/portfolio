@@ -10,3 +10,9 @@
 - [Skills](https://amitjoy.vercel.app/skills)
 - [Hobbies](https://amitjoy.vercel.app/hobbies)
 - [Contact](https://amitjoy.vercel.app/contact)
+
+## Contact
+- Email: iamamitjoy@gmail.com
+- LinkedIn: https://www.linkedin.com/in/iamamitjoy
+- Facebook: https://www.facebook.com/Its.Amit.Joy/
+- Instagram: https://www.instagram.com/iamamitjoy/

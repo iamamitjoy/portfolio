@@ -7,6 +7,17 @@ const GTM_ID = 'GTM-KVGMK4NR'
 const PERSON_ID = `${SITE.url}/#person`
 const WEBSITE_ID = `${SITE.url}/#website`
 
+const SITEMAP_META = {
+  home: { changefreq: 'monthly', priority: '1.0' },
+  about: { changefreq: 'yearly', priority: '0.8' },
+  research: { changefreq: 'monthly', priority: '0.9' },
+  skills: { changefreq: 'yearly', priority: '0.7' },
+  education: { changefreq: 'yearly', priority: '0.7' },
+  experience: { changefreq: 'yearly', priority: '0.7' },
+  hobbies: { changefreq: 'yearly', priority: '0.5' },
+  contact: { changefreq: 'yearly', priority: '0.6' },
+}
+
 const absolute = (path) => SITE.url + path
 const OG_IMAGE = absolute('/og-image.jpg')
 const escape = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -83,20 +94,24 @@ function toISODateTime(value) {
 const BUILD_TIME = new Date().toISOString()
 
 function lastUpdated(page) {
-  const component = `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
+  const component =
+    page.id === '404'
+      ? 'src/pages/NotFound.jsx'
+      : `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
   const value =
     toISODateTime(gitDate([component, 'src/data/site.js'])) ||
     toISODateTime(page.updated)
 
   if (!value) {
-    console.warn(`[schema] No git date or page.updated for "${page.id}", using build time`)
     return BUILD_TIME
   }
   return value
 }
+
 function structuredData(page) {
   const url = absolute(page.path)
   const isProfile = page.id === 'home' || page.id === 'about'
+  const updated = lastUpdated(page)
   const graph = [
     WEBSITE,
     PERSON,
@@ -109,12 +124,12 @@ function structuredData(page) {
       inLanguage: 'en',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
-      ...(lastUpdated(page) && { dateModified: lastUpdated(page) }),
+      ...(updated && { dateModified: updated }),
       ...(isProfile && { mainEntity: { '@id': PERSON_ID } }),
     },
   ]
 
-  if (page.id !== 'home') {
+  if (page.id !== 'home' && page.id !== '404') {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -132,6 +147,16 @@ export function renderPage(page) {
   const title = escape(page.title)
   const description = escape(page.description)
   const name = escape(SITE.name)
+  const isNotFound = page.id === '404'
+
+  const robots = isNotFound
+    ? 'noindex, follow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large'
+
+  const preloadHero =
+    page.id === 'home'
+      ? `\n    <link rel="preload" as="image" href="/assets/profile.jpg" fetchpriority="high" />`
+      : ''
 
   const ogType =
     page.id === 'home'
@@ -145,7 +170,7 @@ export function renderPage(page) {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="/gtm-init.js"></script>
+    <script>window.dataLayer = window.dataLayer || [];</script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${SITE.themeColor}" />
@@ -154,8 +179,9 @@ export function renderPage(page) {
     <meta name="description" content="${description}" />
     <meta name="author" content="${name}" />
     <meta name="application-name" content="${name}" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-    <link rel="canonical" href="${url}" />
+    <meta name="robots" content="${robots}" />
+    <link rel="canonical" href="${url}" />${preloadHero}
+    <meta property="og:locale" content="en_US" />
 
     ${ogType}
     <meta property="og:site_name" content="${name}" />
@@ -168,6 +194,8 @@ export function renderPage(page) {
     <meta property="og:image:alt" content="${name} – ${escape(SITE.role)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
 
     <meta name="twitter:site" content="${SITE.twitter}" />
     <meta name="twitter:creator" content="${SITE.twitter}" />
@@ -191,13 +219,21 @@ ${structuredData(page)}
 }
 
 export function renderSitemap() {
-  const urls = PAGES.map((page) => {
-    const updated = lastUpdated(page)
-    return `  <url>
+  const urls = PAGES.filter((page) => page.id !== '404')
+    .map((page) => {
+      const updated = lastUpdated(page)
+      const { changefreq, priority } = SITEMAP_META[page.id] ?? {
+        changefreq: 'yearly',
+        priority: '0.7',
+      }
+      return `  <url>
     <loc>${SITE.url}${page.path}</loc>${updated ? `
     <lastmod>${updated}</lastmod>` : ''}
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
   </url>`
-  }).join('\n')
+    })
+    .join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

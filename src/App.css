@@ -704,14 +704,14 @@ footer a:hover {
   text-transform: uppercase;
 }
 
-.timeline-item h3 {
+.timeline-item h2 {
   margin: 10px 0 5px;
 
   font-family: var(--display);
   font-size: 28px;
 }
 
-.timeline-item h4 {
+.timeline-item h3 {
   margin: 0 0 12px;
 
   color: var(--muted);
@@ -743,12 +743,12 @@ footer a:hover {
 
   margin: 0 0 10px;
 }
-.institution-content h3 {
+.institution-content h2 {
   grid-area: degree;
 
   margin: 0 0 5px;
 }
-.institution-content h4 {
+.institution-content h3 {
   grid-area: institution;
 
   align-self: center;
@@ -897,7 +897,7 @@ footer a:hover {
     max-height: 34px !important;
   }
 
-  .institution-content h3 {
+  .institution-content h2 {
     font-size: 22px;
   }
 
@@ -1965,8 +1965,8 @@ footer {
 .hero-about,
 .about-lead,
 .info-card strong,
+.timeline-item h2,
 .timeline-item h3,
-.timeline-item h4,
 .institution-name-link,
 .capability-content h3,
 .skill-name,
@@ -2952,8 +2952,7 @@ height: 40px;
   background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
 
-.research-stats dd {
-  order: -1;                   /* shows the number above the label */
+.research-stats dt {
   margin: 0;
   font-family: var(--display);
   font-size: 22px;
@@ -2965,7 +2964,8 @@ height: 40px;
 }
 
 
-.research-stats dt {
+.research-stats dd {
+  margin: 0;
   color: var(--muted);
   font-size: 13px;
 }
@@ -3038,3 +3038,28 @@ height: 40px;
 }
 
 html { overflow-anchor: none; }
+
+.not-found-section {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.not-found-content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.not-found-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.not-found-actions {
+  margin-top: 8px;
+}

@@ -39,8 +39,8 @@ function TimelineItem({ item }) {
       </ExternalLink>
       <div className="institution-content">
         <p className="timeline-period">{item.period}</p>
-        {title && <h3>{title}</h3>}
-        <h4>{nameLink}</h4>
+        {title && <h2>{title}</h2>}
+        <h3>{nameLink}</h3>
         <p>{item.details}</p>
       </div>
     </article>

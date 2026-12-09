@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import PageSection from '../components/PageSection'
 import { SITE } from '../data/site'
 
@@ -9,10 +10,28 @@ const FACTS = [
   ['Email', SITE.email],
 ]
 
+const INLINE_LINKS = {
+  '{skills}': { href: '/skills', label: 'skills' },
+  '{hobbies}': { href: '/hobbies', label: 'hobbies' },
+}
+
 // Split once: at the first . ! or ? that is followed by a capital letter.
 function splitLead(text) {
   const match = text.match(/^(.+?[.!?])\s+(?=[A-Z])([\s\S]*)$/)
   return match ? [match[1], match[2]] : [text, '']
+}
+
+function renderInlineLinks(text) {
+  return text.split(/(\{skills\}|\{hobbies\})/).map((part, index) => {
+    const link = INLINE_LINKS[part]
+    return link ? (
+      <a key={index} href={link.href}>
+        {link.label}
+      </a>
+    ) : (
+      <Fragment key={index}>{part}</Fragment>
+    )
+  })
 }
 
 // First sentence stays large as a headline; the rest is set at a readable body size.
@@ -25,9 +44,11 @@ export default function About() {
         <div>
           <p className="about-lead">{LEAD}</p>
           {REST && <p className="about-lead about-text">{REST}</p>}
-          <p className="about-lead about-text">
-            I build with HTML, CSS, JavaScript and WordPress, write code in Python and C++, and I'm especially interested in cryptography, steganography and cybersecurity. You can see my full list of <a href="/skills">skills</a>. When I'm not working, you'll find me travelling around Bangladesh, playing video games, or enjoying a game of cricket or chess. Read more about my <a href="/hobbies">hobbies</a>.
-          </p>
+          {SITE.aboutSkills && (
+            <p className="about-lead about-text">
+              {renderInlineLinks(SITE.aboutSkills)}
+            </p>
+          )}
         </div>
         <div className="info-card">
           {FACTS.map(([label, value]) => (

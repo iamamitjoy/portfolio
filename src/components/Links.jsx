@@ -25,15 +25,21 @@ export function ExternalLink({
     </a>
   )
 }
+
 export function SocialLinks({ className = 'social-row' }) {
   return (
     <div className={className}>
       {social.map(({ label, url }) => (
-        <ExternalLink key={label} href={url} aria-label={label} title={label}>
+        <ExternalLink
+          key={label}
+          href={url}
+          aria-label={`${label} (opens in new tab)`}
+          title={label}
+        >
           <Icon name={label.toLowerCase()} />
         </ExternalLink>
       ))}
-      <a href={MAILTO} aria-label="Email" title="Email">
+      <a href={MAILTO} aria-label="Send email to Amit Paul Joy" title="Send email">
         <Icon name="email" />
       </a>
     </div>

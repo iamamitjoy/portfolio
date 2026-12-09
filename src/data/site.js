@@ -14,6 +14,8 @@ export const SITE = {
     "Hi, I'm Amit Paul Joy, an information systems security professional from Bangladesh. I hold an M.Sc. in Information Systems Security from Bangladesh University of Professionals (BUP), and from 2018 to 2026 I worked as Senior Executive – Web Development & SEO at Ddesk IT Limited.",
     aboutLong:
     "Hi, I'm Amit Paul Joy, an information systems security professional based in Bangladesh. My journey started with a B.Sc. in Electronics and Communication Engineering from ISTT in 2020, and I went on to complete my M.Sc. in Information Systems Security at Bangladesh University of Professionals (BUP) in 2025. Alongside my studies, I spent more than seven years at Ddesk IT Limited, from August 2018 to April 2026, as Senior Executive – Web Development & SEO, building websites and helping them get found on search engines.",
+  aboutSkills:
+    "I build with HTML, CSS, JavaScript and WordPress, write code in Python and C++, and I'm especially interested in cryptography, steganography and cybersecurity. You can see my full list of {skills}. When I'm not working, you'll find me travelling around Bangladesh, playing video games, or enjoying a game of cricket or chess. Read more about my {hobbies}.",
 
 }
 
@@ -98,6 +100,12 @@ const PAGE_LIST = [
     description:
       'Contact Amit Paul Joy by email or social media about information security, web development and SEO projects, collaboration and professional opportunities.',
   },
+  {
+    id: '404',
+    label: '404',
+    title: 'Page Not Found | Amit Paul Joy',
+    description: 'The page you are looking for does not exist.',
+  },
 ]
 
 export const PAGES = PAGE_LIST.map((page, index) => {
@@ -112,7 +120,7 @@ export const PAGES = PAGE_LIST.map((page, index) => {
 })
 
 export const PAGE_BY_ID = Object.fromEntries(PAGES.map((page) => [page.id, page]))
-export const NAV_ITEMS = PAGES
+export const NAV_ITEMS = PAGES.filter((page) => page.id !== '404')
 
 export const social = [
   { label: 'Facebook', url: 'https://www.facebook.com/Its.Amit.Joy/' },
@@ -169,6 +177,7 @@ export const work = [
   {
     name: 'Ddesk IT Limited',
     role: 'Senior Executive - Web Development & SEO',
+    current: false,
     period: 'August 2018 - April 2026',
     details:
       'Specialized in web development and search engine optimization - SEO.',
