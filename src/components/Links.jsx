@@ -6,6 +6,7 @@ export function ExternalLink({
   children,
   className = '',
   title,
+  rel = 'noopener noreferrer',
   ...props
 }) {
   if (!href) {
@@ -16,7 +17,7 @@ export function ExternalLink({
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={rel}
       className={className}
       title={title}
       {...props}
@@ -33,6 +34,7 @@ export function SocialLinks({ className = 'social-row' }) {
         <ExternalLink
           key={label}
           href={url}
+          rel="me noopener noreferrer"
           aria-label={`${label} (opens in new tab)`}
           title={label}
         >

@@ -22,6 +22,7 @@ export default function Contact() {
               href={url}
               icon={label.toLowerCase()}
               external
+              rel="me noopener noreferrer"
             >
               {label}
             </Button>
