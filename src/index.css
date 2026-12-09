@@ -58,7 +58,10 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  body::before {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 

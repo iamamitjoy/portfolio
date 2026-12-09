@@ -148,30 +148,39 @@ export function renderPage(page) {
   const description = escape(page.description)
   const name = escape(SITE.name)
   const isNotFound = page.id === '404'
+  const isProfilePage = page.id === 'home' || page.id === 'about'
 
   const robots = isNotFound
     ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large'
+
+  const gtmHead = isNotFound
+    ? ''
+    : `
+    <script>window.dataLayer = window.dataLayer || [];</script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>`
+
+  const gtmBody = isNotFound
+    ? ''
+    : `
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
 
   const preloadHero =
     page.id === 'home'
       ? `\n    <link rel="preload" as="image" href="/assets/profile.jpg" fetchpriority="high" />`
       : ''
 
-  const ogType =
-    page.id === 'home'
-      ? `<meta property="og:type" content="profile" />
+  const ogType = isProfilePage
+    ? `<meta property="og:type" content="profile" />
     <meta property="profile:first_name" content="${escape(nameParts[0])}" />
     <meta property="profile:last_name" content="${escape(nameParts.at(-1))}" />`
-      : `<meta property="og:type" content="website" />`
+    : `<meta property="og:type" content="website" />`
 
   return `<!doctype html>
 <!-- Generated from src/data/site.js by vite.config.js. Edit that file, not this one. -->
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <script>window.dataLayer = window.dataLayer || [];</script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
+    <meta charset="UTF-8" />${gtmHead}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${SITE.themeColor}" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48"/>
@@ -209,8 +218,7 @@ export function renderPage(page) {
 ${structuredData(page)}
     </script>
   </head>
-  <body data-page="${page.id}">
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <body data-page="${page.id}">${gtmBody}
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
