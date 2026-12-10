@@ -123,7 +123,7 @@ export const PAGE_BY_ID = Object.fromEntries(PAGES.map((page) => [page.id, page]
 export const NAV_ITEMS = PAGES.filter((page) => page.id !== '404')
 
 export const social = [
-  { label: 'Facebook', url: 'https://www.facebook.com/Its.Amit.Joy/' },
+  { label: 'Facebook', url: 'https://www.facebook.com/IamAmitJoy/' },
   { label: 'X', url: 'https://x.com/IamAmitJoy' },
   { label: 'GitHub', url: 'https://github.com/iamamitjoy' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/iamamitjoy' },
