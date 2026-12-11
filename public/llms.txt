@@ -1,19 +1,32 @@
 # Amit Paul Joy
-> Information systems security professional from Bangladesh. M.Sc. in Information Systems Security (BUP, 2025). Senior Executive – Web Development & SEO at Ddesk IT Limited, Aug 2018 – Apr 2026.
+
+> Information Systems Security Professional and Web Development & SEO Specialist from Bangladesh. Holds an M.Sc. in Information Systems Security from Bangladesh University of Professionals (BUP, 2025) and a B.Sc. (Hons.) in Electronics and Communication Engineering from ISTT (2020). Served as Senior Executive – Web Development & SEO at Ddesk IT Limited (August 2018 – April 2026).
+
+## Core Expertise
+- **Information Security & Digital Forensics**: Cybersecurity, Cryptography (AES-256-CTR, SHA-256), Audio Steganography & Steganalysis, Network Auditing, Vulnerability Assessment, Web Application Security, Traffic Analysis, Credential Auditing, Digital Forensics, Kali Linux.
+- **Web Development & SEO**: Search Engine Optimization (Technical SEO, On-Page SEO, Schema.org Structured Data), HTML, CSS, JavaScript, WordPress, Python, C++.
+
+## Academic Research & Engineering Projects
+- **M.Sc. Thesis (BUP, 2026)**: *Adaptive Foreground-Background LSB Audio Steganography with AES-256-CTR Encryption and Randomized Embedding* — Python framework hiding AES-256 encrypted payloads in WAV audio with SHA-256 tamper detection, evaluated across 200 speech clips and tested against ML steganalysis.
+- **B.Sc. Project (ISTT)**: *Design & Development of Smart Glove for Visually Impaired People* — Arduino Uno + HC-SR04 ultrasonic obstacle detection (30 cm alert threshold) + SIM808 GPS/GSM one-press SOS emergency location messaging.
 
 ## Pages
-- [Home](https://amitjoy.vercel.app/)
-- [About](https://amitjoy.vercel.app/about)
-- [Education](https://amitjoy.vercel.app/education)
-- [Research](https://amitjoy.vercel.app/research)
-- [Work](https://amitjoy.vercel.app/experience)
-- [Skills](https://amitjoy.vercel.app/skills)
-- [Hobbies](https://amitjoy.vercel.app/hobbies)
-- [Contact](https://amitjoy.vercel.app/contact)
+- [Home](https://amitjoy.vercel.app/): Overview and introduction to Amit Paul Joy.
+- [About](https://amitjoy.vercel.app/about): Biography, background, and quick facts.
+- [Education](https://amitjoy.vercel.app/education): Academic degrees (M.Sc. in Information Systems Security at BUP, B.Sc. in ECE at ISTT, HSC, SSC).
+- [Work Experience](https://amitjoy.vercel.app/experience): 7+ years as Senior Executive – Web Development & SEO at Ddesk IT Limited.
+- [Research & Projects](https://amitjoy.vercel.app/research): Postgraduate audio steganography thesis and undergraduate assistive smart glove project.
+- [Skills](https://amitjoy.vercel.app/skills): Technical skills across security, digital forensics, programming, SEO, web development, and creative tools.
+- [Hobbies](https://amitjoy.vercel.app/hobbies): Travelling across Bangladesh and the Maldives, chess, outdoor sports, and gaming.
+- [Contact](https://amitjoy.vercel.app/contact): Direct email and professional profiles for collaboration.
 
-## Contact
+## Contact & Profiles
 - Email: iamamitjoy@gmail.com
 - LinkedIn: https://www.linkedin.com/in/iamamitjoy
 - GitHub: https://github.com/iamamitjoy
-- Facebook: https://www.facebook.com/Its.Amit.Joy/
 - X (Twitter): https://x.com/IamAmitJoy (@IamAmitJoy)
+- Facebook: https://www.facebook.com/IamAmitJoy/
+- Instagram: https://www.instagram.com/iamamitjoy/
+- Threads: https://www.threads.com/@iamamitjoy
+- Reddit: https://www.reddit.com/user/itsamitjoy/
+- Pinterest: https://www.pinterest.com/iamamitjoy
