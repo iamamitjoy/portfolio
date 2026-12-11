@@ -29,20 +29,23 @@ export function ExternalLink({
 
 export function SocialLinks({ className = 'social-row' }) {
   return (
-    <div className={className}>
+    <div className={className} aria-label="Social media links">
       {social.map(({ label, url }) => (
         <ExternalLink
           key={label}
           href={url}
           rel="me noopener noreferrer"
-          aria-label={`${label} (opens in new tab)`}
-          title={label}
+          aria-label={`${label} profile of Amit Paul Joy`}
+          title={`${label} profile of Amit Paul Joy`}
         >
           <Icon name={label.toLowerCase()} />
+          <span>{label}</span>
         </ExternalLink>
       ))}
-      <a href={MAILTO} aria-label="Send email to Amit Paul Joy" title="Send email">
+
+      <a href={MAILTO} aria-label="Email Amit Paul Joy" title="Email Amit Paul Joy">
         <Icon name="email" />
+        <span>Email</span>
       </a>
     </div>
   )

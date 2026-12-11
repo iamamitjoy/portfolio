@@ -9,6 +9,7 @@ export default function Research() {
       <div className="research-grid">
         {research.map((item) => (
           <article
+            id={item.id}
             key={item.id}
             className="research-card reveal"
             onPointerMove={handlePointerMove}

@@ -41,7 +41,14 @@ function TimelineItem({ item }) {
         <p className="timeline-period">{item.period}</p>
         {title && <h2>{title}</h2>}
         <h3>{nameLink}</h3>
-        <p>{item.details}</p>
+        <p className="institution-details">{item.details}</p>
+        {item.highlights?.length > 0 && (
+          <ul className="timeline-highlights">
+            {item.highlights.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   )

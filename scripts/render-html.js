@@ -1,4 +1,4 @@
-import { PAGES, SITE, education, skills, social, work } from '../src/data/site.js'
+import { PAGES, SITE, education, research, skills, social, work } from '../src/data/site.js'
 import { execSync } from 'node:child_process'
 
 const FONTS_URL =
@@ -7,36 +7,47 @@ const GTM_ID = 'GTM-KVGMK4NR'
 const PERSON_ID = `${SITE.url}/#person`
 const WEBSITE_ID = `${SITE.url}/#website`
 
-const SITEMAP_META = {
-  home: { changefreq: 'monthly', priority: '1.0' },
-  about: { changefreq: 'yearly', priority: '0.8' },
-  research: { changefreq: 'monthly', priority: '0.9' },
-  skills: { changefreq: 'yearly', priority: '0.7' },
-  education: { changefreq: 'yearly', priority: '0.7' },
-  experience: { changefreq: 'yearly', priority: '0.7' },
-  hobbies: { changefreq: 'yearly', priority: '0.5' },
-  contact: { changefreq: 'yearly', priority: '0.6' },
-}
-
 const absolute = (path) => SITE.url + path
 const OG_IMAGE = absolute('/og-image.jpg')
 const escape = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 const toJson = (data) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c')
 
-const nameParts = SITE.name.split(' ')
 const currentJob = work.find((job) => job.current)
 
 const PERSON = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: SITE.name,
+  givenName: SITE.givenName,
+  additionalName: SITE.additionalName,
+  familyName: SITE.familyName,
   alternateName: SITE.alternateNames,
   jobTitle: SITE.role,
   description: SITE.summary,
   url: absolute('/'),
   image: absolute('/assets/profile.jpg'),
   email: `mailto:${SITE.email}`,
+  nationality: { '@type': 'Country', name: SITE.location },
+  knowsLanguage: SITE.languages,
   address: { '@type': 'PostalAddress', addressCountry: SITE.location },
+  hasOccupation: [
+    {
+      '@type': 'Occupation',
+      name: SITE.role,
+      occupationLocation: { '@type': 'Country', name: SITE.location },
+    },
+    ...work.map((job) => ({
+      '@type': 'Role',
+      roleName: job.role,
+      ...(job.startDate && { startDate: job.startDate }),
+      ...(job.endDate && { endDate: job.endDate }),
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: job.role,
+        occupationLocation: { '@type': 'Country', name: SITE.location },
+      },
+    })),
+  ],
   alumniOf: education.map(({ name, website, schemaType }) => ({
     '@type': schemaType,
     name,
@@ -51,7 +62,6 @@ const PERSON = {
       dateCreated: period,
       recognizedBy: { '@type': 'CollegeOrUniversity', name, url: website },
     })),
-
   ...(currentJob && {
     worksFor: { '@type': 'Organization', name: currentJob.name, sameAs: currentJob.website },
   }),
@@ -98,38 +108,62 @@ function lastUpdated(page) {
     page.id === '404'
       ? 'src/pages/NotFound.jsx'
       : `src/pages/${page.id.charAt(0).toUpperCase()}${page.id.slice(1)}.jsx`
-  const value =
-    toISODateTime(gitDate([component, 'src/data/site.js'])) ||
-    toISODateTime(page.updated)
+  return toISODateTime(gitDate([component])) || toISODateTime(gitDate(['src/data/site.js'])) || BUILD_TIME
+}
 
-  if (!value) {
-    return BUILD_TIME
-  }
-  return value
+function researchEntities(pageUrl) {
+  return research.map((item) => ({
+    '@type': item.schemaType || 'CreativeWork',
+    '@id': `${pageUrl}#${item.id}`,
+    name: item.title,
+    ...(item.schemaType === 'ScholarlyArticle' && { headline: item.title }),
+    description: item.summary,
+    inLanguage: 'en',
+    author: { '@id': PERSON_ID },
+    ...(item.isoDate && { dateCreated: item.isoDate }),
+    ...(item.institution && {
+      sourceOrganization: {
+        '@type': 'CollegeOrUniversity',
+        name: item.institution,
+        ...(item.institutionUrl && { url: item.institutionUrl }),
+      },
+    }),
+    keywords: item.tags.join(', '),
+  }))
 }
 
 function structuredData(page) {
   const url = absolute(page.path)
   const isProfile = page.id === 'home' || page.id === 'about'
+  const isResearch = page.id === 'research'
+  const isExperience = page.id === 'experience'
   const updated = lastUpdated(page)
-  const graph = [
-    WEBSITE,
-    PERSON,
-    {
-      '@type': isProfile ? 'ProfilePage' : 'WebPage',
-      '@id': `${url}#webpage`,
-      url,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: { '@id': WEBSITE_ID },
-      about: { '@id': PERSON_ID },
-      ...(updated && { dateModified: updated }),
-      ...(isProfile && { mainEntity: { '@id': PERSON_ID } }),
-    },
-  ]
+  const works = isResearch ? researchEntities(url) : []
 
-  if (page.id !== 'home' && page.id !== '404') {
+  const webpage = {
+    '@type': isProfile ? 'ProfilePage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    ...(updated && { dateModified: updated }),
+    ...(isProfile && { mainEntity: { '@id': PERSON_ID } }),
+    ...(isResearch && { hasPart: works.map((w) => ({ '@id': w['@id'] })) }),
+    ...(isExperience && {
+      mentions: work.map((job) => ({
+        '@type': 'Organization',
+        name: job.name,
+        url: job.website,
+      })),
+    }),
+  }
+
+  const graph = [WEBSITE, PERSON, webpage, ...works]
+
+  if (page.id !== 'home') {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -148,7 +182,8 @@ export function renderPage(page) {
   const description = escape(page.description)
   const name = escape(SITE.name)
   const isNotFound = page.id === '404'
-  const isProfilePage = page.id === 'home' || page.id === 'about'
+  const isHome = page.id === 'home'
+  const isProfilePage = isHome || page.id === 'about'
 
   const robots = isNotFound
     ? 'noindex, follow'
@@ -157,7 +192,7 @@ export function renderPage(page) {
   const gtmHead = isNotFound
     ? ''
     : `
-    <script>window.dataLayer = window.dataLayer || [];</script>
+    <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>`
 
   const gtmBody = isNotFound
@@ -165,16 +200,33 @@ export function renderPage(page) {
     : `
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
 
-  const preloadHero =
-    page.id === 'home'
-      ? `\n    <link rel="preload" as="image" href="/assets/profile.jpg" fetchpriority="high" />`
-      : ''
+  const verificationMeta = isHome
+    ? `
+    <meta name="msvalidate.01" content="${escape(SITE.verification.bing)}" />
+    <meta name="yandex-verification" content="${escape(SITE.verification.yandex)}" />
+    <meta name="p:domain_verify" content="${escape(SITE.verification.pinterest)}" />`
+    : ''
+
+  const canonical = isNotFound ? '' : `\n    <link rel="canonical" href="${url}" />`
+
+  const preloadHero = isHome
+    ? `\n    <link rel="preload" as="image" href="/assets/profile.jpg" fetchpriority="high" />`
+    : ''
 
   const ogType = isProfilePage
     ? `<meta property="og:type" content="profile" />
-    <meta property="profile:first_name" content="${escape(nameParts[0])}" />
-    <meta property="profile:last_name" content="${escape(nameParts.at(-1))}" />`
+    <meta property="profile:first_name" content="${escape(SITE.givenName)}" />
+    <meta property="profile:last_name" content="${escape(SITE.familyName)}" />`
     : `<meta property="og:type" content="website" />`
+
+  const ogUrl = isNotFound ? '' : `\n    <meta property="og:url" content="${url}" />`
+
+  const jsonLd = isNotFound
+    ? ''
+    : `
+    <script type="application/ld+json">
+${structuredData(page)}
+    </script>`
 
   return `<!doctype html>
 <!-- Generated from src/data/site.js by vite.config.js. Edit that file, not this one. -->
@@ -183,29 +235,26 @@ export function renderPage(page) {
     <meta charset="UTF-8" />${gtmHead}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${SITE.themeColor}" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48"/>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="author" content="${name}" />
     <meta name="application-name" content="${name}" />
-    <meta name="robots" content="${robots}" />
-    <link rel="canonical" href="${url}" />${preloadHero}
+    <meta name="robots" content="${robots}" />${verificationMeta}${canonical}${preloadHero}
     <meta property="og:locale" content="en_US" />
-
     ${ogType}
     <meta property="og:site_name" content="${name}" />
     <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:url" content="${url}" />
+    <meta property="og:description" content="${description}" />${ogUrl}
     <meta property="og:image" content="${OG_IMAGE}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="399" />
+    <meta property="og:image:height" content="399" />
     <meta property="og:image:alt" content="${name} – ${escape(SITE.role)}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="${OG_IMAGE}" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
-
     <meta name="twitter:site" content="${SITE.twitter}" />
     <meta name="twitter:creator" content="${SITE.twitter}" />
 
@@ -213,10 +262,7 @@ export function renderPage(page) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="${escape(FONTS_URL)}" />
 
-    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-    <script type="application/ld+json">
-${structuredData(page)}
-    </script>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>${jsonLd}
   </head>
   <body data-page="${page.id}">${gtmBody}
     <div id="root"><!--app-html--></div>
@@ -230,15 +276,9 @@ export function renderSitemap() {
   const urls = PAGES.filter((page) => page.id !== '404')
     .map((page) => {
       const updated = lastUpdated(page)
-      const { changefreq, priority } = SITEMAP_META[page.id] ?? {
-        changefreq: 'yearly',
-        priority: '0.7',
-      }
       return `  <url>
     <loc>${SITE.url}${page.path}</loc>${updated ? `
     <lastmod>${updated}</lastmod>` : ''}
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
   </url>`
     })
     .join('\n')

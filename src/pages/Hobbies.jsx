@@ -27,9 +27,9 @@ function RegionFlag({ flag, code, title }) {
   )
 }
 
-function TileGrid({ items, startIndex = 0, columns }) {
+function TileGrid({ items, startIndex = 0 }) {
   return (
-    <ul className="skill-tiles" style={columns ? { '--cols': columns } : undefined}>
+    <ul className="skill-tiles">
       {items.map((item, i) => {
         const content = (
           <>
@@ -137,7 +137,6 @@ export default function Hobbies() {
                         <TileGrid
                           items={section.items}
                           startIndex={startIndex}
-                          columns={section.columns}
                         />
                       </section>
                     )

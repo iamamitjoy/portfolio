@@ -21,14 +21,14 @@ export function PageHeading({ id }) {
     <>
       <p className="eyebrow">{eyebrow}</p>
       <h1 className="page-title">{withNameSpan(heading)}</h1>
-      {intro && <p className={`${id}-intro`}>{intro}</p>}
+      {intro && <p className="page-intro">{intro}</p>}
     </>
   )
 }
 
 export default function PageSection({ id, className = '', children }) {
   return (
-    <section className={`section page-panel ${className}`}>
+    <section className={className ? `section page-panel ${className}` : 'section page-panel'}>
       <div className="section-heading reveal">
         <PageHeading id={id} />
       </div>

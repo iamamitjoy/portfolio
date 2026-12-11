@@ -31,7 +31,7 @@ export default function Button({
       {iconPosition === 'start' && iconEl}
       <span>
         {children}
-        {external && <span className="visually-hidden"> (opens in new tab)</span>}
+        {external && <span className="sr-only"> (opens in new tab)</span>}
       </span>
       {iconPosition === 'end' && iconEl}
     </Tag>

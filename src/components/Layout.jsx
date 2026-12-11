@@ -65,11 +65,28 @@ export default function Layout({ pageId, children }) {
       <main id="main" className="page-content" tabIndex={-1}>{children}</main>
 
       <footer className="site-footer">
-        <a href="/">Home</a>
+        <nav aria-label="Footer navigation" className="footer-nav">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.path}
+              aria-current={pageId === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <section className="footer-connect" aria-labelledby="footer-connect-title">
+          <h2 id="footer-connect-title" className="sr-only">
+            Connect with Amit Paul Joy
+          </h2>
+          <SocialLinks className="social-row footer-social" />
+        </section>
+
         <p suppressHydrationWarning>
           © {new Date().getFullYear()} {SITE.shortName}. All rights reserved.
         </p>
-        <SocialLinks className="social-row footer-social" />
       </footer>
 
     </>
